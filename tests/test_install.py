@@ -162,6 +162,42 @@ class Installer(unittest.TestCase):
             install.install(target)
         self.assertFalse(self.dest.exists())
 
+    def test_transient_windows_lock_and_collision_during_retry(self):
+        self.fixture()
+        locked = PermissionError("brief Windows file lock")
+        locked.winerror = 5
+        rename = Path.rename
+        attempts = []
+
+        def briefly_locked(tree, dest):
+            attempts.append(dest)
+            if len(attempts) == 1:
+                raise locked
+            return rename(tree, dest)
+
+        with patch.object(Path, "rename", briefly_locked), patch.object(install.time, "sleep"):
+            self.assertEqual(install.install(self.dest)["status"], "installed")
+        self.assertEqual(attempts, [self.dest, self.dest])
+        self.assertEqual(install.install(self.dest)["status"], "unchanged")
+
+        other = self.base / "Another project"
+        with patch.object(Path, "rename", side_effect=locked) as move, \
+                patch.object(install.time, "sleep", side_effect=lambda delay: other.mkdir()), \
+                self.assertRaisesRegex(ValueError, "Destination changed"):
+            install.install(other)
+        self.assertEqual(move.call_count, 1)
+        self.assertEqual(list(other.iterdir()), [])
+
+    def test_persistent_access_failure_does_not_leave_a_partial_install(self):
+        self.fixture()
+        locked = PermissionError("Access denied")
+        locked.winerror = 5
+        with patch.object(Path, "rename", side_effect=locked) as move, \
+                patch.object(install.time, "sleep"), self.assertRaises(PermissionError):
+            install.install(self.dest)
+        self.assertEqual(move.call_count, 4)
+        self.assertFalse(self.dest.exists())
+
     def test_directory_appears_during_staging(self):
         self.fixture()
 

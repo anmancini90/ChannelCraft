@@ -9,6 +9,7 @@ from pathlib import Path
 import stat
 import sys
 from tempfile import TemporaryDirectory
+import time
 
 
 KIT = Path(__file__).resolve().parents[1]
@@ -155,10 +156,21 @@ def install(dest: Path, check: bool = False) -> dict:
                 with path.open("xb") as stream:
                     stream.write(data)
             verify(staged, files)
-            # Never merge with a directory that appeared while staging.
-            if destination(root) != (root, missing):
-                raise ValueError("Destination changed during setup. Choose a new folder.")
-            tree.rename(missing)
+            # Windows can briefly hold a new file open. Recheck the destination
+            # on every attempt, and never merge with another installation.
+            delays = (0, 0.08, 0.25, 0.6)
+            for attempt, delay in enumerate(delays, 1):
+                if delay:
+                    time.sleep(delay)
+                    verify(staged, files)
+                if destination(root) != (root, missing):
+                    raise ValueError("Destination changed during setup. Choose a new folder.")
+                try:
+                    tree.rename(missing)
+                    break
+                except PermissionError as exc:
+                    if getattr(exc, "winerror", None) not in (5, 32) or attempt == len(delays):
+                        raise
         status = "installed"
     kit = root / SKILL
     return {"status": status, "check": check, "external_actions": "none",
