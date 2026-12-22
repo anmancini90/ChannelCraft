@@ -52,6 +52,57 @@ async function verify(browser, [width, theme], mode) {
   if(process.env.CC_SCREENSHOTS && mode==='host'){
     await page.locator('#cc-first-idea').screenshot({path:path.join(process.env.CC_SCREENSHOTS,'step1-'+width+'.png')});
   }
+  const lane = name => page.locator('[data-route="'+name+'"]');
+  const answer = async () => lastLine(await button('prompt').textContent());
+  const back = async name => page.locator('[data-prev="'+name+'"]').click();
+  await lane('discover').click();
+  await within();
+  assert.equal(await button('story-seed').inputValue(),'');
+  await button('surprise').click();
+  await page.locator('[data-kind="decide"]').click();
+  const openBrief={schema:1,route:'discover',interests:'',style:'decide',format:'decide',time:'decide',budget:'free'};
+  assert.deepEqual(await answer(),openBrief);
+  await within();
+  await button('time').selectOption('light');
+  await button('budget').selectOption('flexible');
+  await page.locator('[data-format="long"]').click();
+  if(process.env.CC_SCREENSHOTS && mode==='host'){
+    await page.locator('#cc-first-idea').screenshot({path:path.join(process.env.CC_SCREENSHOTS,'discover-'+width+'.png')});
+  }
+  assert.deepEqual(await answer(),{...openBrief,time:'light',budget:'flexible',format:'long'});
+  assert.equal(await count(),0);
+  if(mode==='host'){
+    await page.evaluate(()=>{window.reply='cancel'});
+    await button('go').click();
+    assert.equal(await count(),1);
+    assert.match(await button('status').innerText(),/Canceled/);
+    await page.evaluate(()=>{window.reply='ok'});
+    await button('go').click();
+    assert.equal(await count(),2);
+    assert.equal(await page.evaluate(()=>window.requests.at(-1).prompt),await button('prompt').textContent());
+    await page.evaluate(()=>{window.requests.length=0});
+  }else{
+    await button('go').click();
+    assert.equal(await page.evaluate(()=>window.copied),await button('prompt').textContent());
+  }
+  await back('1');await back('0');
+  await button('story-seed').fill(example);
+  await button('forward').click();
+  await page.locator('[data-kind="faceless"]').click();
+  assert.equal((await answer()).interests,example);
+  await back('1');await back('0');await back('start');
+  await lane('existing').click();
+  assert.equal(await button('story-seed').inputValue(),'');
+  await button('forward').click();
+  assert(await button('starter-error').innerText());
+  await button('story-seed').fill('@publicDemo');
+  await button('forward').click();
+  await page.locator('[data-kind="host"]').click();
+  assert.deepEqual(await answer(),{...openBrief,route:'existing',interests:'@publicDemo',style:'host'});
+  await within();
+  assert.equal(await count(),0);
+  await back('1');await back('0');await back('start');
+  await lane('idea').click();
   await button('forward').click();
   assert(await button('starter-error').innerText());
   await button('example').click();

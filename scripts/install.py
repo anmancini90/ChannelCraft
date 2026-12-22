@@ -24,10 +24,11 @@ FILES = (
     *(f"stages/{stage}/CONTEXT.md" for stage in STAGES),
     *(f"templates/episode/{stage}.md" for stage in STAGES),
     "scripts/__init__.py", "scripts/board.py", "scripts/channelcraft.py",
-    "scripts/compare.py", "scripts/connections.py", "scripts/install.py",
+    "scripts/compare.py", "scripts/connections.py", "scripts/install.py", "scripts/discover.py",
     "scripts/media_check.py", "scripts/onboard.py", "scripts/present.py",
     "docs/desk.md", "docs/integrations.md", "docs/listening.md", "docs/research.md",
-    "docs/scope.md", "docs/board.png", "docs/planner.png",
+    "docs/discovery.md", "docs/phase0.md", "setup/shortlist.html",
+    "docs/scope.md", "docs/board.png", "docs/planner.png", "docs/shortlist.png",
     "setup/start.html", "setup/advanced.html", "setup/onboarding.html",
     "setup/questionnaire.md", "setup/tools.md",
     "examples/observations.csv", "examples/pilot.md",
@@ -37,11 +38,13 @@ ROUTING = f"""# Private ChannelCraft workspace
 
 For channel work, read [ChannelCraft]({SKILL}/SKILL.md) and follow its
 [route map]({SKILL}/CONTEXT.md). Opening the folder starts no work.
-For a new idea, use [the starter]({SKILL}/START.md) or open [the planner](START.html).
+For a new channel, use [the starter]({SKILL}/START.md) or open [the planner](START.html).
+For “ChannelCraft discovery” or “ChannelCraft choice”, follow [Phase 0]({SKILL}/docs/phase0.md).
+Keep comparisons in this project's discovery/ folder. Wait for a choice before creating a channel.
 
-Keep all creator files in `channels/`, separate from the installed kit. From this folder,
+Keep channel and episode files in `channels/`, separate from the installed kit. From this folder,
 run `python -B {SKILL}/scripts/channelcraft.py --root channels list`.
-When running from the installed kit, pass the absolute path to this workspace's
+Pass this folder as `--workspace` to Phase 0. For the desk, pass the absolute path to this workspace's
 `channels/` as `--root` for both onboarding and the desk. To resume, replace `list` with
 `brief CHANNEL EPISODE` and check the latest request, evidence and holds.
 If there is no episode yet, read the chosen channel's HQ.md and pitches.md when present.

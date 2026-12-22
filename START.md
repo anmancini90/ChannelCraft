@@ -1,6 +1,8 @@
 # ChannelCraft · First run for the agent
 
-This conversation is the creator’s HQ. Keep setup here. Give them one decision at a time. When they ask to **test as a new user**, ignore all prior creator history, tools, brands and accounts. Use a separate workspace and the blank card. Do not read another channel’s records.
+Keep setup and decisions in this chat. When testing as a new user, ignore prior creator history, brands, accounts and preferences. Use a separate workspace and the blank start screen. Never look up another channel’s private records.
+
+**Already have a confirmed message?** With the kit installed, route **ChannelCraft discovery** and **ChannelCraft choice** directly to [Phase 0](docs/phase0.md). A **ChannelCraft setup** with a real topic goes to step 3. Never create a profile from a discovery request or a placeholder idea. Do not repeat an answered interview.
 
 ## 1 · Set up just the kit
 
@@ -15,20 +17,21 @@ python -B scripts/install.py --dest "NEW_FOLDER"
 
 Remember the returned `kit`, `channels` and `root` paths in this conversation. Use the installed `kit` as the working directory for the commands below. Replace `CHANNELS_PATH` with that install’s absolute `channels` path. Explicitly read its `SKILL.md` now so this chat works immediately. Run `python -B scripts/channelcraft.py --root "CHANNELS_PATH" doctor` quietly. It checks names only. Keep optional apps optional. No global installation, sign-ins, paid calls or background jobs.
 
-If Python or local file access is unavailable, still do the interview and three pitches. Record them as a private chat note. Say which part was not installed. With a browser only, `setup/start.html` runs offline without Python. Do not require installing software just to answer the first question.
+Without Python or local files, continue in chat. Say which part was not installed. The offline `setup/start.html` can collect a request for the same agent. It cannot research on its own.
 
 ## 2 · Show the first question in this conversation
 
-For a new setup with no answers yet, show **only the interactive card** as the main first response whenever the current host supports it. Do not give setup instructions to the creator, link to source code, invent a channel, or run an episode yet.
+For a new setup or a fresh-user test, show **only the interactive card** as the main first response whenever supported. “I have no idea” is a valid starting point. Never create a sample channel or begin research before the interview is submitted, unless the creator explicitly asks to skip it.
 
 - In Codex, use the installed **Visualize** skill when available. Read and follow its current instructions. Inspect `setup/onboarding.html`, the supplied, self-contained fragment. Copy it unmodified into **this chat's** designated writable visualization directory, or the allowed work output location per that skill. Use `python -B scripts/present.py --inline "CHAT_OUTPUT_DIR"`, which prints the absolute `fragment` path. If Python is absent, copy the fragment to a fresh file in that location. Return it with the host's inline visualization reference in the final answer and end the turn. Do not embed the offline page or expose a local path as a substitute for the interaction.
-- The creator chooses an idea, presentation and format. The button **Let’s build it** requests a follow-up in this chat when supported. Some clients ask the creator to confirm. The browser version instead offers a message to paste into this same chat. A saved draft or silent widget state never starts work.
-- If the client has no inline interaction, ask only **“What’s your channel idea?”** Then ask about presentation and format one at a time, skipping known answers. Accept “you choose”. Confirm the summary with “Ready for me to set up your private HQ and suggest three first videos?” An explicit go-ahead suffices. No second chat or paste is necessary for this route.
-- If answers are already supplied, skip the matching questions. A submitted `ChannelCraft setup` message goes directly to step 3. Do not show the card a second time.
+- **Help me find a niche** → Ask for optional interests or **Surprise me**, camera comfort, time, budget and length. **Find niches** requests [Phase 0](docs/phase0.md). Research 3–5 distinct directions. Return the interactive shortlist, then stop. The creator chooses before any channel profile or pilot pitches.
+- **I have a channel** → Ask for a public link, handle or description. **Find angles** requests [Phase 0](docs/phase0.md) using public evidence only. Compare directions for this audience. Never modify the original.
+- **I have an idea** → Ask for the topic, presentation and length. **Let’s build it** requests step 3. If their “idea” actually asks for help choosing a niche, switch to discovery.
+- All buttons request a follow-up in this chat. Confirmations vary by host. Only a submitted message counts. The offline version offers a copy action. If inline cards are unavailable, start with “Would you like to find a niche, explore an idea or review an existing channel?” Skip answered questions and ask only one at a time. Let “Surprise me” bypass the rest with open preferences and free tools. Confirm the relevant action once unless already explicitly requested. A blank topic needs no placeholder.
 
 ## 3 · Continue when the creator submits
 
-Read the confirmed message, including its final JSON line. Only these four fields describe the card answers.
+For **ChannelCraft setup** only, read the confirmed message including its final JSON line. Only these four fields describe the card answers. For a **ChannelCraft choice**, use the [choice command](docs/phase0.md) and continue to step 4.
 
 ```json
 {"schema":1,"idea":"A short description from the creator","style":"decide","format":"decide"}

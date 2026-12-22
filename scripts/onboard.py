@@ -125,6 +125,21 @@ def hq(profile):
              f"**Idea**  {quote(setup['idea'])}", "",
              "**Audience**  " + quote(setup.get("audience", "Identify the first viewer in research.")), "",
              "**Viewer promise**  " + quote(setup.get("promise", "Test a promise against the evidence.")), ""]
+    if "discovery" in profile:
+        chosen = profile["discovery"]
+        hours = {"light": "Up to 2 hours a week", "regular": "2–5 hours a week",
+                 "flexible": "Over 5 hours a week", "decide": "Weekly time open"}
+        budget = "Free tools only" if chosen["budget"] == "free" else "Paid suggestions allowed, no spending"
+        lines.extend(["## Chosen direction", "",
+                      f"**{chosen['pick']}** · {quote(chosen['angle'])}", "",
+                      f"**Constraints**  {hours[chosen['time']]} · {budget}", "",
+                      f"**Fit**  {quote(chosen['fit'])}", "",
+                      f"**Initial test**  {quote(chosen['pilot'])}", "",
+                      f"**Biggest risk**  {quote(chosen['risk'])}", "",
+                      f"**Evidence at selection**  {quote(chosen['signal'])}", "",
+                      *[f"- {quote(c)}" for c in chosen["caveats"]], "",
+                      f"Review the [comparison from {chosen['as_of']}]({chosen['source']}) "
+                      "and its limits before proposing three pilots.", ""])
     for key, label in (("style", "Presentation"), ("format", "Format")):
         value = profile[key]
         if key in profile["provisional"]:
@@ -166,13 +181,42 @@ def pitches():
     return "\n".join(lines)
 
 
+def resolve_choice(root, message):
+    """Resolve only a specific user pick against this workspace’s latest shortlist."""
+    if __package__:
+        from . import discover
+    else:
+        import discover
+    if (set(message) != {"schema", "route", "id", "revision", "pick"}
+            or type(message["schema"]) is not int or message["schema"] != 1
+            or root.name != "channels"):
+        raise ValueError("Use the confirmed choice and the installed workspace’s channels path.")
+    identifier, revision, pick = (message[k] for k in ("id", "revision", "pick"))
+    result = discover.choose(root.parent, identifier, revision, pick)
+    report = discover.load_report(root.parent, identifier, revision)
+    selected = next(row for row in report["options"] if row["key"] == pick)
+    evidence = {**message, "as_of": report["as_of"], "angle": selected["angle"],
+                "fit": selected["fit"], "suggested_format": selected["format"],
+                "signal": selected["signal"], "caveats": selected["caveats"],
+                "risk": selected["risk"], "pilot": selected["pilot"],
+                "budget": result["request"]["budget"], "time": result["request"]["time"],
+                "source": f"../../discovery/{identifier}/{Path(result['path']).name}"}
+    # A direction can suggest a video length while the channel preference stays open.
+    return {**result["setup"], "format": result["request"]["format"]}, evidence
+
+
 def activate(root, setup, check=False):
-    setup = validate(setup)
     root = local_path(root, workspace=True)
+    discovery = None
+    if isinstance(setup, dict) and setup.get("route") == "choose":
+        setup, discovery = resolve_choice(root, setup)
+    setup = validate(setup)
     slug = identity(setup)
     folder = root / slug
     paths = {key: str(folder / name) for key, name in FILES.items()}
     provisional = {key: value for key, value in DEFAULTS.items() if setup[key] == "decide"}
+    if discovery and "format" in provisional:
+        provisional["format"] = discovery["suggested_format"]
     doctor = desk.run(argparse.Namespace(cmd="doctor", root=root))
     if doctor["templates_missing"]:
         raise ValueError("Episode templates are missing. Check the ChannelCraft kit.")
@@ -182,7 +226,12 @@ def activate(root, setup, check=False):
                            for key in ("profile", "hq", "pitches"))):
             raise ValueError("Channel folder already in use. Inspect existing work before proceeding.")
         profile = desk.read(folder / FILES["profile"])
-        if profile.get("channel") != slug or profile.get("setup") != setup:
+        # Evidence notes reflect the selection date. Only compare the immutable choice on replay.
+        prior = profile.get("discovery")
+        same_pick = (discovery is None and prior is None) or (
+            discovery is not None and isinstance(prior, dict) and
+            all(prior.get(k) == discovery[k] for k in ("id", "revision", "pick")))
+        if profile.get("channel") != slug or profile.get("setup") != setup or not same_pick:
             raise ValueError("Different setup already exists. Resume it or choose a different channel slug.")
         if profile.get("style") not in desk.STYLES or profile.get("format") not in desk.FORMATS:
             raise ValueError("Check the existing channel presentation and format.")
@@ -211,6 +260,8 @@ def activate(root, setup, check=False):
                 draft.chmod(0o700)
             profile = desk.read(draft / FILES["profile"])
             profile.update(setup=setup, provisional=provisional)
+            if discovery:
+                profile["discovery"] = discovery
             desk.save(draft / FILES["profile"], profile)
             desk.save(draft / FILES["hq"], hq(profile))
             desk.save(draft / FILES["pitches"], pitches())

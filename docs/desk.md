@@ -6,7 +6,7 @@ The `artcraft` results separate the desktop app from its command-line tool for P
 
 ## Start a channel
 
-For guided setup use [START.md](../START.md). Inside an installed workspace run the script in `.agents/skills/channelcraft/scripts/` and supply `--root channels` from the workspace root, or use the absolute channels path. Use `list` and open the matching `HQ.md` and `pitches.md` before starting an episode. Never run `init` for a channel created by onboarding.
+For guided setup use [START.md](../START.md). [Phase 0 discovery](phase0.md) takes the workspace folder as `--workspace`. Only after a direction is chosen, run the desk script in `.agents/skills/channelcraft/scripts/` and supply `--root channels` from the workspace root, or use the absolute channels path. Use `list` and open the matching `HQ.md` and `pitches.md` before starting an episode. Never run `init` for a channel created by onboarding.
 
 The standalone examples below use a different, manual setup. The standalone default is `~/ChannelCraft-work`. Override it with `--root "PATH"` **before** the command. Choose a private directory outside source repositories. Keep the same root across sessions.
 

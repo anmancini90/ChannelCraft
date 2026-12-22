@@ -5,7 +5,8 @@ Start with what the person already has. Offer the **simplest path** first to a b
 | Need | Simplest path with no new purchase | When to recommend something else |
 | --- | --- | --- |
 | Agent and setup | Use the existing assistant and [one note](../templates/manual.md). The optional [browser planner](start.html) works as a local file. | Use a file-capable agent such as Codex or Claude Code for repeated local work. Check the user's access and plan. |
-| Find a topic | YouTube search, audience questions and observed views. Use [the median test](../docs/research.md) by hand. | Eden for quicker outlier discovery when already subscribed. Verify the actual examples. Never run a credit-consuming query without permission. |
+| Choose a channel | Use public YouTube Search and viewer questions for [Phase 0 discovery](../docs/discovery.md). Offline, compare three testable hypotheses. | See [optional research sources](#optional-research-sources) when a specific question remains open. |
+| Find an episode | Compare ordinary uploads and promising examples with [the median test](../docs/research.md) by hand. | Inspect the actual opening, proof and payoff before borrowing a technique. |
 | Verify a story | Original documents, first-hand recordings and a second check. Track what evidence cannot show. | Specialized archives or expert review for hard-to-verify claims. Check terms before reuse. |
 | Plan work | A note or [the included local board](../docs/desk.md). Open it only when working. | [Plane Cloud](https://plane.so/pricing) for shared tickets without a self-hosted server. Check plan limits and access. Self-host only when someone wants to maintain it. |
 | Remember decisions | Plain Markdown or the creator's existing notes app. Keep one file per episode. | [Obsidian](https://obsidian.md/download) for backlinks, search and a visual canvas. Local use only needs the app while working. Cross-device sync is a separate choice. |
@@ -23,6 +24,12 @@ Start with what the person already has. Offer the **simplest path** first to a b
 | Results and reminders | Screenshots or manual counts from Studio at comparable ages. Use the existing calendar or check when returning. | A spreadsheet as the catalog grows. An authorized hosted service is a separate project for unattended work. |
 
 **If they decline everything**, paste the filled worksheet into chat. No Python, hosted account, paid service or new plugin is required to plan a pilot. Recording, editing and distribution still need the creator's own tools and participation. ChannelCraft includes no paid access or bundled third-party applications.
+
+## Optional research sources
+
+Public search is enough to start. Use a few links from the creator’s feed only if they supply and authorize them. Never browse their watch history or personalized feed. Use YouTube Studio Trends only through an already authorized view for this channel or a summary the creator elects to share. Treat personalized results as leads.
+
+If available, Eden outliers or vidIQ Outliers, trending videos and keywords can suggest comparisons. Ask separately for the service, scope, query limit and any credit limit before use. Check actual access and limits first. Keep Phase 0 free of paid calls, credit use, sign-ins and new connections. Skip any source that requires them. Keep private inputs out of searches and verify leads against public videos. Tool scores alone cannot establish repeat performance.
 
 ## Animation and editing
 

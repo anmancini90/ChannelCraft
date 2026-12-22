@@ -1,13 +1,15 @@
 ---
 name: channelcraft
-description: Set up an independent YouTube channel workspace or run a ChannelCraft episode from idea through private review and learning. Use when a creator wants a repeatable workflow for on-camera, faceless, screen or hybrid videos, including Shorts. Does not authorize account access, spending or publication.
+description: Help a creator find a YouTube niche from scratch, compare directions for an existing channel, set up ChannelCraft or run a private episode from idea to review. Supports on-camera, faceless, screen and hybrid videos, including Shorts. No account access, spending or publication implied.
 ---
 
 # ChannelCraft
 
-For installation, first-time onboarding, a new channel, or a submitted **ChannelCraft setup** message, open [START.md](START.md). Use the interactive card in a supported chat. A submitted brief goes directly to step 3. Stay in this chat as HQ. Keep the interview and tool catalog out of the first screen.
+For installation, first-time onboarding, a new channel, or a submitted **ChannelCraft setup**, open [START.md](START.md). Show the interactive start screen in a supported chat. Stay in this conversation as HQ.
 
-For advice, answer only the question. If a channel already has a system, preserve it. For an installed workspace, keep its `channels` directory as the explicit root for every command. The source repository is never a home for private work.
+For **ChannelCraft discovery**, **ChannelCraft choice**, an undecided creator or someone exploring new directions, use [Phase 0](docs/phase0.md). No topic is required. Research first. Present evidence and stop for a decision. Never turn “Surprise me” into a channel name or an approved niche.
+
+For advice, answer only the question. If a channel already has a system, preserve it. Discovery and comparison use `--workspace ROOT`. Onboarding and episode commands use `--root ROOT/channels`. Keep private work outside the source repository.
 
 For an episode, open [the route map](CONTEXT.md), then the relevant stage and that episode's working sheet. Keep the entire kit together. If another agent cannot load skills, give it this file and the same folder. Never assume access to other conversations.
 

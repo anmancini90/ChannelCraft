@@ -1,0 +1,259 @@
+<div id="cc-shortlist" class="viz-dotted-background">
+  <style>
+    #cc-shortlist{container-type:inline-size;padding:clamp(8px,3%,22px)}
+    #cc-shortlist .cc-panel{
+      --page:light-dark(#faf8f1,#182726);--ink:light-dark(#103e39,#f6f4e9);--hint:light-dark(#476660,#b9cfca);
+      --line:light-dark(#c7d1c7,#425d58);--sheet:light-dark(#fffffb,#223733);--punch:light-dark(#ff9b61,#ffa772);
+      --cta:light-dark(#0b4d44,#a9e5d1);--on:light-dark(#fffdf6,#0c3831);--tint:light-dark(#e6eee6,#2a443f);
+      font:14px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--page);border:1px solid var(--line);border-radius:21px;
+      margin:auto;max-width:662px;padding:clamp(14px,4cqi,28px);overflow-wrap:anywhere;box-shadow:0 8px 26px light-dark(#15352c0c,#0000001c)
+    }
+    #cc-shortlist *{box-sizing:border-box}
+    #cc-shortlist [hidden],#cc-shortlist p:empty{display:none!important}
+    #cc-shortlist :is(header,.cc-brand,.cc-title,.cc-actions,.cc-metric,.cc-name){display:flex;align-items:center;gap:8px}
+    #cc-shortlist :is(header,.cc-title,.cc-actions){flex-wrap:wrap;justify-content:space-between}
+    #cc-shortlist header{margin-bottom:16px}
+    #cc-shortlist .cc-brand{font-size:18px;font-weight:730;letter-spacing:-.7px}
+    #cc-shortlist .cc-brand svg{width:27px;height:26px}
+    #cc-shortlist :is(p,h2,h3,dl,dd){margin:0;color:inherit}
+    #cc-shortlist h2{font:400 clamp(27px,5.6cqi,36px)/1.1 Georgia,serif;letter-spacing:-.038em;margin-bottom:15px}
+    #cc-shortlist h3{font:400 clamp(22px,4cqi,27px)/1.15 Georgia,serif;letter-spacing:-.025em}
+    #cc-shortlist .cc-small{font-size:12px;color:var(--hint)}
+    #cc-shortlist button{border:0;font:600 14px/1.35 system-ui;color:var(--ink);min-height:44px;background:transparent;white-space:normal}
+    #cc-shortlist button:disabled{opacity:.65}
+    #cc-shortlist .cc-row{display:grid;width:100%;grid-template-columns:1fr clamp(54px,18cqi,116px) 34px;gap:12px;align-items:center;padding:3px 12px;text-align:left}
+    #cc-shortlist .cc-row>:last-child,#cc-shortlist .cc-row>:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+    #cc-shortlist button.cc-row{margin:5px 0;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding-block:9px}
+    #cc-shortlist button.cc-row:hover{border-color:var(--cta)}
+    #cc-shortlist button[aria-pressed="true"]{background:var(--tint);border-color:var(--cta);box-shadow:inset 0 0 0 1px var(--cta)}
+    #cc-shortlist .cc-key{display:inline-grid;place-items:center;flex:none;font-size:13px;border-radius:50%;height:25px;width:25px;background:var(--tint)}
+    #cc-shortlist [aria-pressed="true"] .cc-key{background:var(--cta);color:var(--on);border-radius:7px}
+    #cc-shortlist .cc-tag{display:inline-block;vertical-align:middle;margin-inline-start:6px;border-radius:12px;font:650 11px/1.5 system-ui;padding:1px 8px;background:var(--punch);color:light-dark(#34200a,#321c10)}
+    #cc-shortlist .cc-metric{justify-content:flex-end}
+    #cc-shortlist .cc-metric>:last-child{min-width:2ch}
+    #cc-shortlist .cc-track{height:6px;flex:1;border-radius:6px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+    #cc-shortlist .cc-track i{display:block;height:100%;border-radius:6px;background:var(--cta)}
+    #cc-shortlist .cc-title{margin:17px 0 7px}
+    #cc-shortlist .cc-why{border-inline-start:3px solid var(--punch);padding-inline-start:11px;margin-top:10px}
+    #cc-shortlist dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:13px 0}
+    #cc-shortlist dt{font-weight:650}
+    #cc-shortlist .cc-signal{font-size:13px;color:var(--hint);margin:8px 0}
+    #cc-shortlist summary{font-size:13px;font-weight:600;color:var(--cta);padding:12px 0;min-height:44px}
+    #cc-shortlist .cc-proof{border-block:1px solid var(--line)}
+    #cc-shortlist .cc-source{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+    #cc-shortlist img{width:22%;max-width:110px;height:auto;flex:none;border-radius:7px}
+    #cc-shortlist .cc-source a{display:block;color:var(--cta);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+    #cc-shortlist .cc-source p{margin-top:4px;font-variant-numeric:tabular-nums}
+    #cc-shortlist .cc-actions{margin-top:15px;gap:12px}
+    #cc-shortlist .cc-actions p{flex:1 1 190px;font-size:13px;color:var(--hint)}
+    #cc-shortlist .cc-action{background:var(--cta);color:var(--on);padding:12px 20px;border-radius:30px}
+    #cc-shortlist .cc-action:hover{filter:brightness(1.1)}
+    #cc-shortlist .cc-manual{white-space:pre-wrap;user-select:text;padding:12px;background:var(--sheet);border-radius:12px;unicode-bidi:plaintext}
+    #cc-shortlist .cc-status{font-size:13px;margin-top:10px}
+    #cc-shortlist .cc-handoff summary{font-weight:400;color:var(--hint);padding-bottom:0;min-height:0}
+    @container(max-width:425px){
+      #cc-shortlist .cc-row{gap:7px;padding-inline:8px;grid-template-columns:1fr 52px 23px}
+      #cc-shortlist .cc-name{gap:6px}
+      #cc-shortlist .cc-tag{display:table;margin:3px 0 0}
+      #cc-shortlist dl{grid-template-columns:1fr;gap:1px}
+      #cc-shortlist dt:not(:first-child){margin-top:7px}
+      #cc-shortlist .cc-title{gap:4px}
+    }
+    @media(pointer:coarse){#cc-shortlist :is(.cc-source a,.cc-handoff summary){min-height:44px}}
+  </style>
+  <div class="cc-panel">
+    <header>
+      <div class="cc-brand">
+        <svg viewBox="0 0 30 28" aria-hidden="true"><rect x="0" y="5" width="25" height="23" rx="6" fill="var(--punch)"/><rect x="4" y="1.5" width="24" height="22" rx="5" fill="var(--page)" stroke="var(--ink)" stroke-width="2"/><path d="M13 7L21 12.5L13 18Z" fill="var(--ink)"/></svg>
+        ChannelCraft
+      </div>
+      <span class="cc-small" id="cc-asof"></span>
+    </header>
+    <h2 id="cc-heading">Your shortlist</h2>
+    <div role="group" aria-labelledby="cc-heading" id="cc-options">
+      <div class="cc-row cc-small" aria-hidden="true"><span>Last 90 days</span><span>Creators</span><span>5×</span></div>
+    </div>
+    <p class="cc-small">Same format only · 5× counts creators reaching five times their usual views or more · A dash means unknown.</p>
+    <section aria-labelledby="cc-name" id="cc-preview">
+      <div class="cc-title"><h3 id="cc-name" aria-live="polite"></h3><span class="cc-small" id="cc-format"></span></div>
+      <p id="cc-angle"></p>
+      <p id="cc-reason" class="cc-why"></p>
+      <dl id="cc-notes"></dl>
+      <p class="cc-signal" id="cc-signal"></p>
+      <details class="cc-proof">
+        <summary class="cursor-interaction" id="cc-count"></summary>
+        <div id="cc-evidence"></div>
+      </details>
+    </section>
+    <div class="cc-actions">
+      <p id="cc-plan"></p>
+      <button class="cc-action cursor-interaction" id="cc-choose" type="button"></button>
+    </div>
+    <p role="status" class="cc-status" id="cc-status"></p>
+    <details class="cc-handoff">
+      <summary class="cursor-interaction">See the chat message</summary>
+      <div class="cc-manual" id="cc-prompt"></div>
+      <button class="cursor-interaction" id="cc-copy" type="button">Copy message</button>
+    </details>
+  </div>
+  <script type="application/json" id="cc-report">__CC_REPORT__</script>
+</div>
+<script>
+(()=>{
+  'use strict';
+  const root=document.getElementById('cc-shortlist');
+  const one=selector=>root.querySelector(selector);
+  const report=JSON.parse(document.getElementById('cc-report').textContent);
+  const {id,revision,options,recommendation}=report;
+  const offline=document.documentElement.hasAttribute('data-channelcraft-local');
+  const action=one('#cc-choose'), status=one('#cc-status'), promptBox=one('#cc-prompt');
+  const existing=report.request.route==='existing';
+  const labels={short:'Short',long:'Long video'};
+  const number=value=>value.toLocaleString('en-US');
+  const date=value=>new Date(value+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+  const find=key=>options.find(o=>o.key===key);
+  const measured=r=>Number.isFinite(r.multiple)&&r.views>0&&r.method;
+  let pick=recommendation,submitted='',busy=false,manual=false;
+  const canSend=()=>!offline&&!manual&&typeof window.openai?.sendFollowUpMessage==='function';
+  function add(parent,tag,text,css){
+    const el=document.createElement(tag);
+    if(css)el.className=css;
+    if(text!=null)el.textContent=text;
+    parent.append(el);
+    return el;
+  }
+  function persist(){
+    if(offline||typeof window.openai?.setWidgetState!=='function')return;
+    try{
+      Promise.resolve(window.openai.setWidgetState({modelContent:null,privateContent:{id,revision,pick,submitted}})).catch(()=>{});
+    }catch{}
+  }
+  function source(row,parent){
+    const item=add(parent,'div',null,'cc-source');
+    if(/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(row.thumbnail)){
+      const img=add(item,'img');
+      img.alt='';img.onerror=()=>img.remove();img.src=row.thumbnail;
+    }
+    const text=add(item,'div');
+    let link;
+    try{
+      const url=new URL(row.url);
+      if(url.protocol==='https:'&&!url.port&&!url.username&&!url.password&&['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(url.hostname))link=url.href;
+    }catch{}
+    const title=add(text,link?'a':'strong',row.title);
+    if(link){title.href=link;title.target='_blank';title.rel='noopener noreferrer'}
+    add(text,'p',[row.creator,date(row.published),labels[row.format]].filter(Boolean).join(' · '),'cc-small');
+    const views=row.views==null?'Views unknown':number(row.views)+' views';
+    const subs=row.subscribers==null?'Subscribers unknown':number(row.subscribers)+' subscribers';
+    add(text,'p',views+' · '+subs);
+    add(text,'p',measured(row)?row.multiple+'× · '+row.method:'No verified comparison','cc-small');
+  }
+  one('#cc-heading').textContent=existing?'Choose a channel angle':'Choose a niche';
+  one('#cc-asof').textContent='As of '+date(report.as_of);
+  const max=Math.max(...options.map(o=>o.recent_creators));
+  const buttons=options.map(o=>{
+    const b=add(one('#cc-options'),'button',null,'cc-row cursor-interaction');
+    b.type='button';b.dataset.pick=o.key;b.setAttribute('aria-controls','cc-preview');
+    const group=add(b,'span',null,'cc-name');
+    add(group,'span',o.key,'cc-key');
+    const name=add(group,'span',o.name);
+    const tag=o.signal==='Exploratory'?'Tentative pick':'Top pick';
+    if(o.key===recommendation)add(name,'span',tag,'cc-tag');
+    const count=add(b,'span',null,'cc-metric');
+    const creators=o.evidence.length?o.recent_creators:null;
+    if(max&&creators!=null){
+      const track=add(count,'span',null,'cc-track');
+      add(track,'i').style.width=100*creators/max+'%';
+    }
+    const hits=o.breakouts||(creators&&o.evidence.every(measured)?0:null);
+    add(count,'span',creators??'—');
+    add(b,'span',hits??'—');
+    b.setAttribute('aria-label',[o.key,o.name,o.key===recommendation?tag:'',creators==null?'Recent creators unknown':creators+' recent creators',hits==null?'Breakouts unknown':hits+' creators at 5×'].filter(Boolean).join(', '));
+    b.onclick=()=>{if(!busy&&pick!==o.key){pick=o.key;render();persist()}};
+    return b;
+  });
+  function controls(){
+    const sent=submitted===pick;
+    root.querySelectorAll('button').forEach(b=>b.disabled=busy);
+    action.disabled=busy||sent;
+    action.textContent=busy?'Please wait…':sent?'Check your chat':canSend()?'Choose '+pick+' →':'Copy '+pick+' for chat';
+    one('#cc-plan').textContent=canSend()?'Next in this chat · Private setup and three video ideas. No production or spending.':'Paste your choice into chat for private setup and three video ideas. Nothing is sent automatically.';
+  }
+  function render(){
+    const o=find(pick);
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===pick)));
+    one('#cc-name').textContent=o.name;
+    one('#cc-format').textContent=labels[o.format];
+    one('#cc-angle').textContent=o.angle;
+    one('#cc-reason').textContent=pick===recommendation?'Why '+pick+' · '+report.reason:'';
+    const notes=one('#cc-notes'), evidence=one('#cc-evidence');
+    notes.replaceChildren();evidence.replaceChildren();
+    for(const [label,value] of [['Fit',o.fit],['Risk',o.risk],['First video',o.pilot]]){
+      add(notes,'dt',label);add(notes,'dd',value);
+    }
+    one('#cc-signal').textContent=o.signal;
+    one('#cc-count').textContent='YouTube evidence · '+o.evidence.length+(o.evidence.length===1?' video':' videos');
+    if(!o.evidence.length)add(evidence,'p','No videos were verified for this option.','cc-signal');
+    for(const caveat of o.caveats)add(evidence,'p',caveat,'cc-signal');
+    for(const [label,value] of [['More episodes',o.runway],['Revenue',o.revenue],['Competition',o.competition]]){
+      if(value)add(evidence,'p',label+' · '+value,'cc-signal');
+    }
+    for(const row of o.evidence)source(row,evidence);
+    one('.cc-handoff').open=false;
+    promptBox.textContent=['ChannelCraft choice · Option '+pick,
+      'Set up my private channel workspace and suggest three video ideas in this chat. No spending, production, uploads or publishing.',
+      JSON.stringify({schema:1,route:'choose',id,revision,pick})].join(String.fromCharCode(10));
+    status.textContent=submitted===pick?'If no request appeared, copy the message below.':'';
+    controls();
+  }
+  function restore(state){
+    const s=state?.privateContent;
+    if(busy||s?.id!==id||s.revision!==revision||!find(s.pick))return;
+    const sent=find(s.submitted)?s.submitted:'';
+    if(s.pick===pick&&sent===submitted)return;
+    pick=s.pick;submitted=sent;render();
+  }
+  async function copy(){
+    if(busy)return;
+    busy=true;controls();
+    try{
+      await navigator.clipboard.writeText(promptBox.textContent);
+      status.textContent='Copied. Paste your choice into your ChannelCraft chat.';
+    }catch{
+      one('.cc-handoff').open=true;
+      const range=document.createRange();range.selectNodeContents(promptBox);
+      const selection=window.getSelection();
+      if(selection){selection.removeAllRanges();selection.addRange(range)}
+      status.textContent='Use Copy on your device, then paste into your chat.';
+    }finally{busy=false;controls()}
+  }
+  one('#cc-copy').onclick=copy;
+  action.onclick=async()=>{
+    if(busy||action.disabled)return;
+    if(!canSend())return copy();
+    busy=true;controls();status.textContent='Confirm in this chat if asked.';
+    const cancel='Canceled. Choose again whenever you’re ready.';
+    try{
+      const result=await window.openai.sendFollowUpMessage({prompt:promptBox.textContent,title:'Choose '+pick+' for private setup and three video ideas?'});
+      const flag=String(result?.status??result??'').toLowerCase();
+      if(result===false||result?.cancelled||result?.canceled||result?.confirmed===false||result?.sent===false||['cancelled','canceled','declined','rejected','dismissed'].includes(flag)){
+        status.textContent=cancel;
+      }else if(result?.error||result?.success===false||['error','failed','unsupported'].includes(flag)){
+        throw Error('Chat unavailable');
+      }else{
+        submitted=pick;
+        status.textContent='Check this chat for your choice. If nothing appeared, copy the message below.';
+        persist();
+      }
+    }catch(e){
+      if(e?.name==='AbortError')status.textContent=cancel;
+      else{manual=true;status.textContent='Check the chat first. If nothing appeared, copy your choice.'}
+    }finally{busy=false;controls()}
+  };
+  render();
+  if(!offline){
+    restore(window.openai?.widgetState);
+    window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+  }
+})();
+</script>

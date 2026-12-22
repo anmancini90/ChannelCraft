@@ -1,18 +1,42 @@
 # ChannelCraft
 
-**Tell your agent one YouTube idea. Get three ways to make your first video.**
+**Find a YouTube niche you can actually make videos about.** Already have a topic or channel? Start there.
 
 ## Start here
 
-Open a fresh Codex chat in an empty local folder with access to this private repo. Paste once.
+Open a fresh Codex chat in an empty local folder outside Git with access to this private repo. To try it with no topic, paste once.
 
 ```text
-Install ChannelCraft from https://github.com/anmancini90/ChannelCraft in a new private workspace. Treat me as a brand-new user. Follow START.md and use Visualize to show the interactive onboarding card right here. Keep this chat as HQ. Leave my existing channels untouched.
+Install ChannelCraft from https://github.com/anmancini90/ChannelCraft in a new private workspace. I’m a brand-new creator with no idea what niche to pursue. Follow START.md and use Visualize to show the interactive Phase 0 onboarding here. Use free public research only. Ignore my existing channels and past chats. Let me choose a niche before creating a channel profile or pitching videos.
 ```
 
-<img src="docs/planner.png" width="590" alt="ChannelCraft asking one question about your channel idea">
+<img src="docs/planner.png" width="590" alt="Three choices to find a niche, try an idea or explore an existing channel">
 
-Choose how to tell the story, then select **Let’s build it**. Confirm the message if prompted. Your agent stays in the same chat and helps you pick a pilot. Nothing gets published.
+Choose **Help me find a niche** → **Surprise me**. Pick how you want to appear and what fits your week. Select **Find niches** and confirm if prompted. Compare 3–5 directions in this chat. Only your choice starts a local channel profile and three video pitches. Nothing gets published.
+
+<details>
+<summary>How does the research work?</summary>
+
+Your agent looks for recent public videos from independent creators, checks what a smaller creator could make and shows you the evidence and risks. Expand a direction to inspect the source videos. An example outperforming its channel by 5× needs a documented comparison. If the agent cannot verify demand, you’ll see ideas to test and what remains unknown. The offline planner collects answers for your agent.
+
+<img src="docs/shortlist.png" width="560" alt="Example comparison with three directions, recent creators and a first test">
+
+Illustrative data for the comparison above. [Research method](docs/discovery.md) · [How the agent runs it](docs/phase0.md)
+
+</details>
+
+<details>
+<summary>What if I already have a channel or a video idea?</summary>
+
+Use the same setup with this shorter prompt.
+
+```text
+Install ChannelCraft from https://github.com/anmancini90/ChannelCraft in a new private workspace. Follow START.md and use Visualize to show the interactive onboarding card here. Keep this chat as HQ.
+```
+
+Choose **I have an idea** to go straight to three pilot pitches. Choose **I have a channel** to compare new content directions from a public link, handle or description.
+
+</details>
 
 <details>
 <summary>What if the card doesn’t appear?</summary>

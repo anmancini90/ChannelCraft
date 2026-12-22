@@ -1,6 +1,6 @@
 # Start with a conversation
 
-Use [START.md](../START.md) for initial onboarding and any card submission. Use these prompts only when refining the plan. Reuse known answers. Ask one question at a time. Skip technical questions when a safe default will do.
+Use [START.md](../START.md) for initial onboarding and card submissions. If the creator has no topic or wants to compare directions, begin with [Phase 0](../docs/phase0.md). Use these prompts only when refining a chosen plan. Reuse known answers. Ask one question at a time.
 
 **1 · What are we making?** “Who would be excited to watch, and what should they leave knowing, feeling or able to do?” Offer two channel promises if the answer is fuzzy. For an existing channel ask for its public link if useful. Check the fit with prior viewers, languages, rights, status and old commitments when evidence is available. Never infer distribution from account age.
 

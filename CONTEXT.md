@@ -2,7 +2,9 @@
 
 | Request | Read next | Save in the private workspace |
 | --- | --- | --- |
-| Install, new channel or submitted setup | [First run](START.md) | Channel profile, HQ and three private pitches |
+| Install or start a channel | [First run](START.md) | An isolated kit and private planner |
+| Discover a niche, explore new directions or select one | [Phase 0](docs/phase0.md) | Brief and versioned evidence under `discovery/` |
+| Confirmed idea or chosen direction | [Set up HQ](START.md) | Channel profile, HQ and three private pitches |
 | Refine an existing brief | [Ask only what matters](setup/questionnaire.md) | Channel or episode preferences |
 | Pick up an episode | [Desk commands](docs/desk.md) | Latest decision and exact next action |
 | Find a useful question | [01 Research](stages/01-research/CONTEXT.md) · [Free comparison](docs/research.md) | `01-research.md` |

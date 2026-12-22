@@ -1,4 +1,4 @@
 interface:
   display_name: "ChannelCraft"
-  short_description: "Plan, review and learn from each YouTube episode"
-  default_prompt: "Use $channelcraft to start the interactive setup in this chat and help me choose my first private YouTube pilot."
+  short_description: "Find a YouTube niche and plan your first video"
+  default_prompt: "Use $channelcraft to open the interactive setup in this chat and help me choose a channel direction or plan my first pilot."
