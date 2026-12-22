@@ -1,6 +1,8 @@
 # Run the private desk
 
-Use Python 3.10+ from the kit directory. Substitute `python3` if needed. There are no required packages. Run `python scripts/channelcraft.py doctor` to see which optional binaries are on PATH. It checks names only. A missing binary can be handled manually. The [note route](../templates/manual.md) works without Python.
+Use Python 3.10+ from the kit directory. Substitute `python3` if needed. There are no required packages. Run `python scripts/channelcraft.py doctor` to see which optional binaries are on PATH. The [note route](../templates/manual.md) works without Python.
+
+The `artcraft` results separate the desktop app from its command-line tool for PhotoCraft, EffectCraft and FilmCraft. The check looks on PATH, in per-user ArtCraft folders on Windows and in common Applications folders for macOS apps. A false result means the tool was not found in those locations. Custom installs may still work. Nothing is launched, installed or licensed by this check. Confirm the chosen app opens and exports a small test before relying on it. See [which tools to recommend](../setup/tools.md#animation-and-editing).
 
 ## Start a channel
 

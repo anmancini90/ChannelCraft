@@ -4,6 +4,8 @@
 - [Script](03-script.md) revision, approved opening and fixed conditions
 - Setup and recording test
 - Missing performance, pickup packet or hold
+- First shot to prove, proposed tool, no-install fallback and creator preference
+- Actual tools used, editable project or code, linked sources, tested export and any missing controls
 
 ## Sources and cuts
 

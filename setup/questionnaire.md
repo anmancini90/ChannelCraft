@@ -8,6 +8,8 @@ An agent should make the first useful choice easy. Use answers already given. As
 
 **3 · What should stay simple?** Assume no spending, no new apps, private drafts and manual posting unless told otherwise. Ask whether the person wants the simplest setup, an organized local board, or collaboration. Ask about OS only when installing something. Consult [tools](tools.md) and offer a default plus fallback at the moment a tool matters. Tell the creator what still needs their sign-in, payment or decision. Never make a purchase or ask for credentials.
 
+For the first visual proof, infer the job from the idea. If unclear, ask “Are we cutting footage, bringing a still to life, or showing how something works?” Recommend just the [tools that solve that shot](tools.md#animation-and-editing). Include the official app link, what the creator can edit later, and what they can do immediately without installing anything. Honor an existing editor or a no-download preference. Store chosen tools separately from art style. Treat an unselected recommendation as a proposal.
+
 **4 · Offer the smallest useful setup.** Present the promise, one pilot, the evidence needed, the video format, the tool choices, and the review checkpoints in plain English. Ask for missing permission only if an action needs it. For an authorized setup, proceed with the requested scope.
 
 - **Browser or chat only.** Send a filled [worksheet](../templates/manual.md) the creator can keep in any note. Give them a resume prompt. If the agent has no file access, ask them to save the note or paste it back next time. No installation.

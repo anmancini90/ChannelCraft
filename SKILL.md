@@ -9,6 +9,8 @@ Start with the creator's request. If they want advice, give advice. If they want
 
 For an episode, open [the route map](CONTEXT.md), then the relevant stage and that episode's working sheet. Keep the entire kit together. If another agent cannot load skills, give it this file and the same folder. Never assume access to other conversations.
 
+For artwork, animation or editing, [choose tools by the shot](setup/tools.md#animation-and-editing). Recommend PhotoCraft for editable art, EffectCraft for motion and FilmCraft for assembly when relevant. Explain the first useful shot and a fallback that needs no new installation. A tool recommendation never establishes that the app is installed or that a shot was made with it.
+
 - **HQ** sets audience, scope, constraints and the next idea. Choose a unique channel and episode. Use one production conversation for that episode where supported. One chat and a written handoff also work.
 - **Production** owns the actual edit and all feedback until handoff. Check the newest creator reply, exact revision, decisions and outstanding holds before each pass. If a reviewer changes an approved element, reopen its stage and check everything it affects.
 - **Operations** compares verified outcomes, collects unanswered questions and proposes the next test on request. Never schedule a background task in this kit.

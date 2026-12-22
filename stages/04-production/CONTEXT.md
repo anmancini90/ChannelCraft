@@ -6,6 +6,8 @@ Check the accepted `03-script.md`, chosen opening, current feedback, available r
 
 ## Lean route
 
+Use the [shot guide](../../setup/tools.md#animation-and-editing) before the first sample. Choose PhotoCraft for source layers, EffectCraft for moving parts or FilmCraft for the edit as needed. Retain an existing code renderer when it already solves the shot. Offer a simpler route before adding tools. Record what was actually used and where the creator can change it.
+
 1. **Check the material in parallel.** Listen through takes. Verify visual continuity, source clip bounds, credit terms and privacy. Reject missing or mismatched material before combining tracks. If a real performance is missing, prepare a recording packet with lines, setup, shot IDs, takes, filenames and pickups. Continue independent graphics or boards. Keep the cut pending.
 2. **Record with available gear.** Try a short level and framing test. For host or guest footage, check focus, background, mouth sync and room sound. Keep individual tracks where possible. For screen work, hide private data and notifications, capture the starting and ending states and leave edit handles. For narration, check names, numbers and pauses against the approved words.
 3. **Prototype the first change.** Time pictures to the actual performance. Show the cause, let the action complete and hold the result. Check muted, audio alone and combined at the intended size. Resolve an uncertain staging choice here before building the rest.

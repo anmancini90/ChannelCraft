@@ -34,6 +34,10 @@ Download the folder with **Code → Download ZIP**, unzip it and open **[setup/s
 
 No subscription to a research tool, game engine, self-hosted server or specific AI provider is required. An assistant, optional services and your chosen production tools can have their own costs.
 
+## What should I use to animate it?
+
+For a layered illustration, prepare the subject and background in **PhotoCraft**, animate the reveal in **EffectCraft**, then time the edit to the voice and sound in **FilmCraft**. For a simple interview, skip straight to editing. The [shot-by-shot tool guide](setup/tools.md#animation-and-editing) includes official links, code-based options and a no-install alternative for every step. The apps are optional and separate from this kit.
+
 ## One episode, seven decisions
 
 | Stage | What you decide |

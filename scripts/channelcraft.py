@@ -192,13 +192,38 @@ def update(folder, rec, args):
     save(child(folder, "episode.json"), rec)
 
 
+def artcraft_tools():
+    """Check local file names only. The desktop app and CLI can be installed separately."""
+    roots = []
+    if sys.platform == "win32":
+        base = os.environ.get("LOCALAPPDATA")
+        if base:
+            roots.append(Path(base) / "Programs" / "ArtCraft")
+        roots.append(Path.home() / "AppData" / "Local" / "Programs" / "ArtCraft")
+    elif sys.platform == "darwin":
+        roots = [Path("/Applications"), Path.home() / "Applications"]
+    tools = {}
+    for name in ("PhotoCraft", "EffectCraft", "FilmCraft"):
+        app, cli = name.lower(), name.lower() + "-cli"
+        gui_found, cli_found = bool(shutil.which(app)), bool(shutil.which(cli))
+        for root in roots:
+            if sys.platform == "win32":
+                gui_found |= (root / name / (app + ".exe")).is_file()
+                cli_found |= (root / name / (cli + ".exe")).is_file()
+            elif sys.platform == "darwin":
+                gui_found |= (root / (name + ".app")).is_dir()
+        tools[name] = {"app_found": gui_found, "cli_found": cli_found}
+    return tools
+
+
 def run(args):
     if args.cmd == "doctor":
         return {"python": sys.version.split()[0], "workspace": str(args.root.expanduser().resolve()),
                 "templates_missing": [s for s in STAGES if not (TEMPLATES / (s+".md")).is_file()],
                 "optional_on_path": {s: bool(shutil.which(s)) for s in
-                                     ("ffmpeg", "ffprobe", "git", "obsidian", "blender")},
-                "fallback": "Use plain notes and manual playback. PATH detection does not test accounts or apps.",
+                                      ("ffmpeg", "ffprobe", "git", "obsidian", "blender", "node")},
+                "artcraft": artcraft_tools(),
+                "fallback": "Use existing editors and plain notes. Detection only checks names. Verify tools and permissions before use.",
                 "external_actions": "none"}
     root = args.root.expanduser().resolve()
     if root == KIT or KIT in root.parents:

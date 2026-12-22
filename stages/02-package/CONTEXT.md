@@ -6,6 +6,8 @@ Check the current direction in `01-research.md`, its claim IDs, profile, intende
 
 ## Lean route
 
+For a layered cover, recommend PhotoCraft for masks, lettering and separate image elements. Keep the editable source beside the exports. With no new apps, use a still from the shoot and the existing photo editor. See [art and comparison tools](../../setup/tools.md#animation-and-editing).
+
 Draft at least two possible openings when the choice is open. In parallel, sketch what the viewer sees and write what the title adds. Try different questions, such as a surprising result versus the cost of a decision. Connect each to one proof and the ending. Preserve an assigned control exactly.
 
 - **Short.** Start with a visible problem. Try the first few seconds muted at phone size without the title, then listen without pictures, then combine them. Name the first sound or purposeful quiet. Check that text and the important action clear player controls. Choose a representative cover frame separately.
