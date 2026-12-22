@@ -1,6 +1,6 @@
 # Start with a conversation
 
-An agent should make the first useful choice easy. Use answers already given. Ask one or two short questions at a time. Skip technical questions when a safe default will do.
+Use [START.md](../START.md) for initial onboarding and any card submission. Use these prompts only when refining the plan. Reuse known answers. Ask one question at a time. Skip technical questions when a safe default will do.
 
 **1 · What are we making?** “Who would be excited to watch, and what should they leave knowing, feeling or able to do?” Offer two channel promises if the answer is fuzzy. For an existing channel ask for its public link if useful. Check the fit with prior viewers, languages, rights, status and old commitments when evidence is available. Never infer distribution from account age.
 

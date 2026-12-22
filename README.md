@@ -1,61 +1,53 @@
 # ChannelCraft
 
-**Bring a YouTube idea. Leave with a plan for what to film, what to test and what needs your decision.**
+**Tell your agent one YouTube idea. Get three ways to make your first video.**
 
-ChannelCraft is a production kit for you and your AI assistant. Use it for a one-person tutorial, a documentary, a screen recording or a mix of all three. Make Shorts or longer videos. Each channel gets its own audience, style and decisions.
+## Start here
 
-[Start in one note](templates/manual.md) · [Choose tools](setup/tools.md) · [See a worked example](examples/pilot.md) · [Agent instructions](SKILL.md)
+Open a fresh Codex chat in an empty local folder with access to this private repo. Paste once.
 
-![A sample ChannelCraft board showing a private comparison between two lighting setups, the decision and the episode notes](docs/board.png)
+```text
+Install ChannelCraft from https://github.com/anmancini90/ChannelCraft in a new private workspace. Treat me as a brand-new user. Follow START.md and use Visualize to show the interactive onboarding card right here. Keep this chat as HQ. Leave my existing channels untouched.
+```
 
-*The private review board puts the latest cut beside one question. This example uses fictional data and a test clip.*
+<img src="docs/planner.png" width="590" alt="ChannelCraft asking one question about your channel idea">
 
-## Try it with one sentence
+Choose how to tell the story, then select **Let’s build it**. Confirm the message if prompted. Your agent stays in the same chat and helps you pick a pilot. Nothing gets published.
 
-Open this folder with a file-capable assistant, or give it access to this private repository. Paste this and add your idea.
+<details>
+<summary>What if the card doesn’t appear?</summary>
 
-> I have a YouTube channel idea. Read ChannelCraft’s SKILL.md. Help me pick a pilot, ask only what matters, and recommend tools with a no-purchase alternative for each. Start with one private note. Keep my existing channels untouched. Ask before installing, connecting or spending anything. My idea is …
+Ask your agent to continue one question at a time in this chat. Or open the downloaded [browser planner](setup/start.html) locally and copy its brief into this chat. The browser cannot send messages on its own. A chat-only assistant can use [one private note](templates/manual.md).
 
-Have only a chat window? Copy [this one-page worksheet](templates/manual.md) into your chat instead. Keep the filled version for next time. No always-on computer is needed.
+</details>
 
-## Prefer a visual start?
+<details>
+<summary>What gets installed?</summary>
 
-Download the folder with **Code → Download ZIP**, unzip it and open **[setup/start.html](setup/start.html)** in a browser. GitHub displays the source of the HTML file. Opening the downloaded file runs the planner locally. Enter your idea and choose **Copy agent brief** or **Save as a note**. It sends nothing online.
+A local project with its own skill, an offline planner, a place for private channel notes and a review board. The project installer needs Python 3.10+ and uses only its standard library. Keep the new workspace outside Git. An authorized checkout or ZIP is needed to use the private kit. No changes to global skills, other channels, account connections, payment settings or schedules.
 
-![The offline planner turns a desk-lamp video idea into a first decision, a shooting recommendation and an agent brief](docs/planner.png)
+[Agent setup](START.md) · [Manual setup](docs/desk.md) · [Optional Plane and Obsidian](docs/integrations.md)
 
-## Pick the setup that earns its keep
+</details>
 
-| Start with | What you get | What you need |
-| --- | --- | --- |
-| **One note** | A reusable brief and a decision history | A chat or an existing notes app |
-| **Local board** | Clickable review previews, Markdown index, per-channel folders and checks for stale work | [Python 3.10+](https://www.python.org/downloads/) and a browser. Run [the desk](docs/desk.md) when you need it. |
-| **Shared review** | A recipe for a shared ticket and linked knowledge base | [An optional board or notes service](docs/integrations.md) of your choosing. Connect it manually. |
+<details>
+<summary>What happens after I choose a video?</summary>
 
-No subscription to a research tool, game engine, self-hosted server or specific AI provider is required. An assistant, optional services and your chosen production tools can have their own costs.
+The agent guides you through [seven stages](CONTEXT.md), from research and packaging to editing, review, private delivery and learning. Every channel can have its own style and tools.
 
-## What should I use to animate it?
+![Example review board with a private comparison and one decision](docs/board.png)
 
-For a layered illustration, prepare the subject and background in **PhotoCraft**, animate the reveal in **EffectCraft**, then time the edit to the voice and sound in **FilmCraft**. For a simple interview, skip straight to editing. The [shot-by-shot tool guide](setup/tools.md#animation-and-editing) includes official links, code-based options and a no-install alternative for every step. The apps are optional and separate from this kit.
+This example uses fictional data. The creator still supplies any required recordings and approves the final edit. ChannelCraft cannot upload or run unattended.
 
-## One episode, seven decisions
+[Sample pilot](examples/pilot.md) · [Comparison method](docs/research.md) · [Sound test](docs/listening.md) · [Scope](docs/scope.md)
 
-| Stage | What you decide |
-| --- | --- |
-| [01 · Research](stages/01-research/CONTEXT.md) | Is the question interesting and supported? Try the [free comparison method](docs/research.md). |
-| [02 · Package](stages/02-package/CONTEXT.md) | Which title and picture, or first frame and opening words, earn attention honestly? |
-| [03 · Script](stages/03-script/CONTEXT.md) | Where does the first proof appear? What changes by the end? |
-| [04 · Production](stages/04-production/CONTEXT.md) | Does the sample work? How should it sound? Try the [five-way listening test](docs/listening.md). |
-| [05 · Review](stages/05-review/CONTEXT.md) | Have you seen and heard this exact version? What needs fixing? |
-| [06 · Handoff](stages/06-handoff/CONTEXT.md) | Which files and words should the human publisher receive? |
-| [07 · Learn](stages/07-learn/CONTEXT.md) | What actually happened? What is worth changing once? |
+</details>
 
-**Your work stays separate.** Keep your private work folder outside this repository. Update the kit without replacing channel profiles or media. Keep one episode conversation if you like. A new assistant can resume from the same notes without your old conversation.
+<details>
+<summary>Which tools do I need?</summary>
 
-## Agent setup
+Start with what you have. Ask your agent for one recommendation and a no-purchase alternative when a shot needs it. For example, PhotoCraft separates artwork, EffectCraft animates a detail and FilmCraft times the edit to the voice. All are optional.
 
-1. Read [SKILL.md](SKILL.md) in this folder. For agents that use project instructions, [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) point to it. Keep the full folder together. A fresh chat needs access to these files or a copy of the worksheet.
-2. Follow [the short interview](setup/questionnaire.md). Give the simplest working choice first. Offer a fallback if the creator declines a tool. With permission, use [the private desk](docs/desk.md) to create a new channel and one episode. Otherwise stay with the note.
-3. Return the brief, first decision and resume instructions. A new request never grants publishing authority.
+[Creative tools](setup/tools.md) · [Advanced planner](setup/advanced.html) · [Agent instructions](SKILL.md)
 
-**Phase 1 · Private starter.** Includes working local tools, seven stage guides and blank episode sheets. The kit guides an agent through production. It does not automatically edit footage, provision accounts, install dependencies, synchronize Plane or Obsidian, run in the background or publish. It contains no channel history, paid access or media library. See [the extraction boundary and next tests](docs/scope.md).
+</details>

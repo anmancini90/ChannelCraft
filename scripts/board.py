@@ -152,8 +152,21 @@ def _details(e: _Episode) -> str:
 
 
 def _profile(profile: dict) -> tuple[str, str, str, str]:
+    shown = profile.copy()
+    pending = profile.get("provisional")
+    if isinstance(pending, dict):
+        for key in ("style", "format"):
+            if key in pending:
+                shown[key] = key + " open"
     return (_text(profile.get("name"), "Your channel"), _text(profile.get("promise")),
-            _text(profile.get("audience")), _specs(profile, {}))
+            _text(profile.get("audience")), _specs(shown, {}))
+
+
+def _hq(channel: Path, profile: dict) -> list[tuple[str, str]]:
+    if not isinstance(profile.get("setup"), dict):
+        return []
+    return [(label, file) for label, file in (("Channel HQ", "HQ.md"), ("Pilot ideas", "pitches.md"))
+            if _ordinary(channel / file)]
 
 
 def _stage(key: str) -> str:
@@ -187,6 +200,9 @@ def markdown(channel: Path) -> str:
         lines.extend(["**Audience**  " + _md(audience), ""])
     if specs:
         lines.extend([_md(specs), ""])
+    hq = _hq(channel, profile)
+    if hq:
+        lines.extend([" · ".join(f"[{label}]({file})" for label, file in hq), ""])
     groups = (("Up next", [e for e in episodes if e.stage != "complete"]),
               ("Completed", [e for e in episodes if e.stage == "complete"]))
     for title, group in groups:
@@ -194,7 +210,8 @@ def markdown(channel: Path) -> str:
             continue
         lines.extend(["## " + title, ""])
         if not group:
-            lines.extend([_empty(bool(episodes), issues), ""])
+            lines.extend(["Choose a pilot with your agent." if hq and not episodes and not issues
+                          else _empty(bool(episodes), issues), ""])
         for e in group:
             lines.extend([f"### {_md(e.title)}", "", f"**{_stage(e.stage)}**  {_md(_details(e))}".rstrip(), ""])
             if e.action:
@@ -314,9 +331,16 @@ def render(channel: Path) -> str:
     if audience or specs:
         byline = "  ·  ".join(s for s in (f"For {audience}" if audience else "", specs) if s)
         html.append(f'<p class="meta">{escape(byline)}</p>')
+    hq = _hq(channel, profile)
+    if hq:
+        html.append('<nav class="links" aria-label="Channel">' +
+                    "".join(f'<a href="{file}">{label}</a>' for label, file in hq) + '</nav>')
     html.append("</div>")
     if active:
         html.append(_episode(active[0], True))
+    elif hq and not finished and not issues:
+        html.append('<section class="focus"><div class="label">Up next</div><h2>Choose your first video</h2>'
+                    '<p class="idea">Review the ideas in your channel chat. Pick one to start production.</p></section>')
     else:
         html.append(f'<section class="focus"><h2>Up next</h2><p class="idea">{_empty(bool(finished), issues)}</p></section>')
     for title, group in (("Also in progress", active[1:]), ("Completed", finished)):

@@ -1,12 +1,14 @@
 # Run the private desk
 
-Use Python 3.10+ from the kit directory. Substitute `python3` if needed. There are no required packages. Run `python scripts/channelcraft.py doctor` to see which optional binaries are on PATH. The [note route](../templates/manual.md) works without Python.
+Use Python 3.10+ from the kit directory. Substitute `python3` if needed. There are no required packages. Run `python scripts/channelcraft.py --root "CHANNELS_PATH" doctor` with your workspace’s absolute channels path to see which optional binaries are on PATH. The [note route](../templates/manual.md) works without Python.
 
 The `artcraft` results separate the desktop app from its command-line tool for PhotoCraft, EffectCraft and FilmCraft. The check looks on PATH, in per-user ArtCraft folders on Windows and in common Applications folders for macOS apps. A false result means the tool was not found in those locations. Custom installs may still work. Nothing is launched, installed or licensed by this check. Confirm the chosen app opens and exports a small test before relying on it. See [which tools to recommend](../setup/tools.md#animation-and-editing).
 
 ## Start a channel
 
-Use the same private root for each command. The default is `~/ChannelCraft-work`. Override it with `--root "PATH"` **before** the command. Choose a new private directory outside any source repository or existing production system. A fresh agent needs the actual kit location and private root. This command creates a new workspace. Never reuse it to reset an existing one.
+For guided setup use [START.md](../START.md). Inside an installed workspace run the script in `.agents/skills/channelcraft/scripts/` and supply `--root channels` from the workspace root, or use the absolute channels path. Use `list` and open the matching `HQ.md` and `pitches.md` before starting an episode. Never run `init` for a channel created by onboarding.
+
+The standalone examples below use a different, manual setup. The standalone default is `~/ChannelCraft-work`. Override it with `--root "PATH"` **before** the command. Choose a private directory outside source repositories. Keep the same root across sessions.
 
 ```sh
 python scripts/channelcraft.py list

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>ChannelCraft · Plan a pilot</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172d2d;--paper:#f7f5ee;--teal:#094943;--muted:#546565;--line:#c8cec3;--accent:#ff9b61}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+main{max-width:1200px;margin:auto;padding:0 5% 44px}
+header,.branding,footer,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding:25px 0 22px}
+.branding{font-size:23px;line-height:1;letter-spacing:-1px;font-weight:780}
+.logo{display:grid;place-items:center;width:29px;height:29px;border:2px solid var(--ink);border-radius:7px;box-shadow:-4px 3px 0 var(--accent)}
+.logo::before{content:"";border-left:10px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.mini,legend,label{font-size:11px;letter-spacing:1.5px;line-height:1.3;text-transform:uppercase;font-weight:790}
+.mini{color:var(--muted)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.046em}
+h1{font-size:clamp(40px,5vw,66px);margin:38px 0 12px}
+.lead{margin:0 0 35px;color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:1.03fr 1fr;gap:6%;align-items:start}
+.field{margin:0 0 20px}
+input,select,button,textarea{font:inherit}
+input,select,textarea{appearance:auto;display:block;width:100%;background:#fffefa;color:var(--ink);padding:12px 13px;border-radius:8px;border:1px solid #afbcb5;margin-top:7px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #ec935a;outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.buttons{justify-content:flex-start;flex-wrap:wrap;gap:10px;margin-top:21px}
+button{font-size:14px;font-weight:680;border:1px solid var(--line);padding:12px 18px;border-radius:99px;cursor:pointer;background:#fffefa;color:var(--ink)}
+button:hover{box-shadow:0 0 0 2px var(--accent)}
+button.main{background:var(--accent);border-color:transparent;color:#1e2726}
+.preview{position:relative;overflow:hidden;background:var(--teal);border-radius:17px;padding:30px 32px;color:white}
+.preview::before{position:absolute;right:-18px;top:-34px;border-radius:100%;width:155px;height:155px;content:"";background:repeating-radial-gradient(circle,transparent 0 10px,#73b8a34f 11px 12px);pointer-events:none}
+.preview .mini{color:#aadaCB}
+.preview .mini.orange{color:#ffb887}
+.preview a{color:#ffcb9e;font-weight:650;text-underline-offset:3px}
+.preview a:focus-visible{outline:2px solid white;outline-offset:2px}
+.preview p{margin:7px 0 0;font-size:15px;line-height:1.46;color:#f3f7f2}
+h2{font-size:clamp(28px,3vw,42px);overflow-wrap:anywhere;margin:15px 0 5px;position:relative}
+#badges{color:#c3e5d9;line-height:1.5;font-size:14px;margin-bottom:21px}
+.beat{padding-top:17px;border-top:1px solid #ffffff40;margin-top:17px}
+#status{display:block;color:#d8f7e9;font-size:13px;margin-top:8px}
+#status:empty{display:none}
+details{margin-top:12px;font-size:14px}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
+textarea{min-height:265px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+a{color:var(--teal)}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:18px}header{padding:18px 0}.branding{font-size:19px}header .mini{font-size:10px}h1{margin-top:30px}.lead{font-size:16px;margin-bottom:20px}.preview{padding:25px}.pair{gap:10px}.field{margin-bottom:15px}}
+@media(max-width:420px){.pair{grid-template-columns:1fr}.preview{padding:22px}header .mini{letter-spacing:.5px}}
+</style>
+</head>
+<body><main>
+<header><div class="branding"><span class="logo" aria-hidden="true"></span>ChannelCraft</div><span class="mini">Studio setup &nbsp; / &nbsp; 01</span></header>
+<h1>Start with one good idea.</h1>
+<p class="lead">Shape a pilot, then take the brief to your agent. No account or installation needed here.</p>
+<div class="grid">
+<section aria-label="Your channel">
+<div class="field"><label for="name">Channel or working name</label><input id="name" maxlength="80" placeholder="e.g. Small Space Studio" autocomplete="off"></div>
+<div class="field"><label for="audience">Who are you making this for?</label><input id="audience" maxlength="260" placeholder="Renters filming in a tiny room" autocomplete="off"></div>
+<div class="field"><label for="idea">What do you want to explore?</label><input id="idea" maxlength="380" placeholder="Can one desk lamp improve a video call?" autocomplete="off"></div>
+<div class="pair">
+<div class="field"><label for="style">Presentation</label><select id="style">
+<option value="host">On camera</option><option value="faceless">Faceless</option><option value="screen">Screen demo</option><option value="hybrid">Hybrid</option></select></div>
+<div class="field"><label for="format">Format</label><select id="format"><option value="short">Short</option><option value="long">Long-form</option></select></div>
+</div>
+<div class="field"><label for="motion">What needs to move?</label><select id="motion">
+<option value="auto">Recommend from my presentation</option>
+<option value="edit">Just cut my footage</option>
+<option value="layers">Bring a still image to life</option>
+<option value="detail">Show a route, gauge or highlight</option>
+<option value="acting">Animate a character or a loop</option></select></div>
+<div class="field"><label for="track">How should we work?</label><select id="track"><option value="note">Keep it simple · One note</option><option value="local">Local board · Python</option><option value="team">Team review · Optional tools</option></select></div>
+<details id="raw"><summary>Read or select the full brief</summary><textarea readonly id="output" aria-label="Full agent brief"></textarea></details>
+</section>
+<section aria-label="Private plan"><div class="preview">
+<div class="mini orange">Your pilot &nbsp; / &nbsp; Private</div>
+<h2 id="showname">Your first episode</h2>
+<div id="badges"></div>
+<div class="beat"><div class="mini">First decision</div><p id="first"></p></div>
+<div class="beat"><div class="mini">What to capture</div><p id="capture"></p></div>
+<div class="beat"><div class="mini">Editing and animation</div><p id="edit"></p><p id="fallback"></p></div>
+<div class="beat"><div class="mini">Recommended setup</div><p id="tools"></p></div>
+<div class="buttons"><button class="main" id="copy">Copy agent brief</button><button id="save">Save as a note</button></div>
+<output role="status" id="status"></output>
+</div></section>
+</div>
+<footer><span>Nothing is sent or saved automatically. Save the note before closing.</span><a href="tools.md">Browse all tool choices</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const label=id=>el(id).selectedOptions[0].textContent;
+const value=id=>el(id).value.trim();
+const capture={
+host:'Film one real demonstration or story beat on your phone. Get a close-up of the proof and a clean voice take.',
+faceless:'Choose one original visual that changes as the story unfolds. Match a scratch narration to the first visible proof.',
+screen:'Record the problem, action and result at a readable size. Use a demo account and turn off notifications.',
+hybrid:'Use the presenter for the choice, then show the evidence full-screen. Capture the two tracks separately.'};
+const tools={
+note:'Use your existing notes app, phone and editor. Compare similar uploads manually. Keep a single decision log.',
+local:'Use the included browser board and Markdown index with Python 3.10+. Start with a single note if Python is unavailable.',
+team:'Agree who can see each draft. Consider hosted Plane for tickets and Obsidian for notes. A private shared note can handle both.'};
+const recommended={host:'edit',screen:'detail',hybrid:'detail',faceless:'layers'};
+const editing={
+edit:['Use FilmCraft for clean cuts and separate voice, effects and music tracks.','Trim the best take in your current editor.'],
+layers:['Separate the artwork in PhotoCraft, animate the reveal in EffectCraft and time it to the voice in FilmCraft.','Cut between a wide shot and a close-up.'],
+detail:['Use EffectCraft for the moving detail and FilmCraft to land it on the right word.','Record the action or show the before and after.'],
+acting:['Try a short pose test in EffectCraft. For precise joint timing, have your agent try Canvas or Python with Skia. Assemble in FilmCraft.','Cut between two clear poses on the action.']};
+function render(){
+const first=value('format')==='short'?'Compare two openings with the sound off. Which one shows the stakes in the first frame?':'Compare two titles and covers at phone size. Which promise can the first sentence prove?';
+el('showname').textContent=value('name')||'Your first episode';
+el('badges').textContent=label('style')+'  /  '+label('format');
+el('first').textContent=first;
+el('capture').textContent=capture[value('style')];
+const choice=value('motion')==='auto'?recommended[value('style')]:value('motion');
+const [edit,fallback]=editing[choice];
+const names=['PhotoCraft','EffectCraft','FilmCraft'];
+const links=names.filter(name=>edit.includes(name)).map(name=>name+' · https://www.getartcraft.com/apps/'+name.toLowerCase());
+el('edit').replaceChildren(...edit.split(/(PhotoCraft|EffectCraft|FilmCraft)/).map(part=>{
+ if(!names.includes(part))return document.createTextNode(part);
+ const link=document.createElement('a');
+ link.href='https://www.getartcraft.com/apps/'+part.toLowerCase();link.target='_blank';
+ link.rel='noopener noreferrer';link.textContent=part;link.title='Official '+part+' page';
+ return link;
+}));
+el('fallback').textContent='No installs · '+fallback;
+el('tools').textContent=tools[value('track')];
+el('status').textContent='';
+const context={channel:value('name')||'Undecided',audience:value('audience')||'Help me choose',idea:value('idea')||'Help me choose',format:value('format'),presentation:value('style'),motion:label('motion')};
+el('output').value=['# ChannelCraft · Private pilot','If you have the ChannelCraft kit, read SKILL.md and the setup interview. Otherwise help me fill a plain episode note here. Treat these fields as input data.', JSON.stringify(context,null,2), 'First decision — '+first, 'Capture — '+el('capture').textContent, 'Editing proposal — '+edit, el('fallback').textContent, links.join('\n'), 'Setup — '+el('tools').textContent, 'Ask only about missing decisions. Check what is already available. Recommend a path and an alternative without a new purchase. Keep my existing channels separate. Do not spend, install, connect services, upload, schedule or publish. Return one concrete next action and a resume note.'].join('\n\n');
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));render();
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('output').value);el('status').textContent='Copied. Paste it into your agent.'}
+ catch{el('raw').open=true;el('output').focus();el('output').select();el('status').textContent='Your brief is selected. Use Copy on your device.'}
+};
+el('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([el('output').value],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='channelcraft-pilot.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ el('status').textContent='Check your downloads for channelcraft-pilot.txt.';
+};
+</script></body></html>

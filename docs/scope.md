@@ -22,4 +22,4 @@ Real episodes, voice models, credentials, channel IDs, private notes, reporting 
 
 ## Next test
 
-Before adding automatic installers or account integrations, run a new creator through the no-install route and the local route. Check that they can decline every upgrade and still get a useful first brief. Then try a real, separate channel with explicit permission and one private pilot. Compare the recovery after closing all chats. Keep the first draft off public platforms.
+Try the installer and private HQ in an empty workspace. Check the card in the actual host, including declining the confirmation and resuming a conversation. Compare notes-only recovery against the local route. Optional integrations create private snapshots or handoff instructions. No services are connected automatically. Keep the first draft off public platforms.

@@ -2,7 +2,8 @@
 
 | Request | Read next | Save in the private workspace |
 | --- | --- | --- |
-| New idea or channel | [Ask only what matters](setup/questionnaire.md) | Channel profile, boundaries and next prompt |
+| Install, new channel or submitted setup | [First run](START.md) | Channel profile, HQ and three private pitches |
+| Refine an existing brief | [Ask only what matters](setup/questionnaire.md) | Channel or episode preferences |
 | Pick up an episode | [Desk commands](docs/desk.md) | Latest decision and exact next action |
 | Find a useful question | [01 Research](stages/01-research/CONTEXT.md) · [Free comparison](docs/research.md) | `01-research.md` |
 | Win the click or stop the scroll | [02 Package](stages/02-package/CONTEXT.md) | `02-package.md` |

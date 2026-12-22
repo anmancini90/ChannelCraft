@@ -1,0 +1,147 @@
+// Optional development test. Requires local Playwright and Chrome. No live chat is contacted.
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const assert = require('node:assert/strict');
+const kit = path.resolve(__dirname, '..');
+const fragment = fs.readFileSync(path.join(kit, 'setup/onboarding.html'), 'utf8');
+const layouts = [[320, 'dark'], [736, 'light']];
+const example = 'Cozy corners & music “tests” 🧵 <b>one lamp</b>';
+const lastLine = text => JSON.parse(text.trim().split('\n').pop());
+
+async function verify(browser, [width, theme], mode) {
+  const page = await browser.newPage({viewport: {width, height: 1024}, colorScheme:theme});
+  page.setDefaultTimeout(4500);
+  const errors = [];
+  page.on('pageerror', err => errors.push(err.message));
+  page.on('request', req => { if (/^https?:/.test(req.url())) errors.push('Unexpected network request'); });
+  // Use a test stub in the page. It records arguments only and cannot reach a live session.
+  function mock(mockType){
+    window.requests = [];
+    window.saved = [];
+    Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{
+      writeText: async text=>{ if(window.denyCopy) throw Error('clipboard denied'); window.copied=text; }
+    }});
+    if(mockType==='absent') return;
+    window.openai = {
+      setWidgetState: async value => { window.saved.push(value); },
+      sendFollowUpMessage: async msg => {
+        window.requests.push(msg);
+        if(window.reply==='cancel') return {status:'cancelled'};
+        if(window.reply==='fail') throw Error('unavailable');
+        if(window.reply==='wait') return new Promise(resolve => { window.finish = resolve; });
+        return {status:'sent'};
+      }
+    };
+  }
+  if(mode==='browser'){
+    await page.addInitScript(mock,mode);
+    await page.goto(pathToFileURL(path.join(kit,'setup/start.html')).href);
+  }else{
+    await page.evaluate(mock, mode);
+    await page.setContent('<!doctype html><meta name="color-scheme" content="light dark"><style>body{margin:0}</style>'+fragment);
+  }
+  const button = id => page.locator('#cc-'+id);
+  const count = () => page.evaluate(()=>window.requests.length);
+  const within = async () => {
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
+    assert.equal(await page.locator('[data-pane]:visible').count(),1);
+  };
+  await within();
+  if(process.env.CC_SCREENSHOTS && mode==='host'){
+    await page.locator('#cc-first-idea').screenshot({path:path.join(process.env.CC_SCREENSHOTS,'step1-'+width+'.png')});
+  }
+  await button('forward').click();
+  assert(await button('starter-error').innerText());
+  await button('example').click();
+  await button('story-seed').fill(example);
+  await button('story-seed').press('Enter');
+  await within();
+  for(const style of ['host','faceless','screen','hybrid','decide']){
+    await page.locator('[data-kind="'+style+'"]').click();
+    assert.equal(await button('summary').textContent(), example);
+    assert.equal(await page.locator('#cc-summary b').count(),0);
+    for(const format of ['short','long','decide']){
+      await page.locator('[data-format="'+format+'"]').click();
+      assert.deepEqual(lastLine(await button('prompt').textContent()),{schema:1,idea:example,style,format});
+      await within();
+    }
+    await page.locator('[data-prev="1"]').click();
+  }
+  assert.equal(await count(),0);
+  await page.locator('[data-prev="0"]').click();
+  assert.equal(await button('story-seed').inputValue(),example);
+  await button('forward').click();
+  if(process.env.CC_SCREENSHOTS && mode==='host'){
+    await page.locator('#cc-first-idea').screenshot({path:path.join(process.env.CC_SCREENSHOTS,'step2-'+width+'.png')});
+  }
+  await page.locator('[data-kind="faceless"]').click();
+  await page.locator('[data-format="short"]').click();
+  const expected = await button('prompt').textContent();
+  if(mode==='host'){
+    assert.match(await button('go').innerText(),/build it/i);
+    if(process.env.CC_SCREENSHOTS){
+      await page.locator('#cc-first-idea').screenshot({path:path.join(process.env.CC_SCREENSHOTS,'step3-'+width+'.png')});
+    }
+    await page.evaluate(()=>{window.reply='cancel'});
+    await button('go').click();
+    assert.match(await button('status').innerText(), /Canceled/);
+    assert.equal(await count(),1);
+    await page.evaluate(()=>{window.reply='wait'});
+    await button('go').click();
+    assert(await button('go').isDisabled());
+    await button('go').evaluate(el=>el.click());
+    assert.equal(await count(),2);
+    await page.evaluate(()=>window.finish({status:'sent'}));
+    assert(await button('go').isDisabled());
+    const last = await page.evaluate(()=>window.requests.at(-1));
+    assert.equal(last.prompt,expected);
+    assert(last.title);
+    const state = await page.evaluate(()=>window.saved.at(-1));
+    assert.equal(state.modelContent,null);
+    const restored = await browser.newPage({viewport:{width,height:1024},colorScheme:theme});
+    await restored.evaluate(mock,mode);
+    await restored.evaluate(s=>{window.openai.widgetState=s},state);
+    await restored.setContent(fragment);
+    assert.equal(await restored.locator('#cc-prompt').textContent(),expected);
+    assert(await restored.locator('#cc-go').isDisabled());
+    assert.equal(await restored.evaluate(()=>window.requests.length+window.saved.length),0);
+    await restored.close();
+    await page.evaluate(s=>window.dispatchEvent(new CustomEvent('openai:set_globals',{detail:{globals:{widgetState:s}}})),state);
+    assert.equal(await count(),2);
+    await page.locator('[data-format="long"]').click();
+    await page.evaluate(()=>{window.reply='fail'});
+    await button('go').click();
+    assert.match(await button('go').innerText(),/Copy/);
+    assert.equal(await count(),3);
+    assert.match(await button('status').innerText(),/nothing appeared/);
+  }else{
+    assert.match(await button('go').innerText(),/Copy/);
+    await button('go').click();
+    assert.equal(await page.evaluate(()=>window.copied),expected);
+    await page.evaluate(()=>{window.denyCopy=true});
+    await button('go').click();
+    assert(await button('prompt').isVisible());
+    assert.equal(await page.evaluate(()=>window.getSelection().toString().trim()), expected);
+    await within();
+    if(mode==='browser'){
+      const [file]=await Promise.all([page.waitForEvent('download'),button('save').click()]);
+      assert.equal(fs.readFileSync(await file.path(),'utf8'), expected);
+      assert.deepEqual(await page.evaluate(()=>window.saved),[]);
+    }
+    assert.equal(await count(),0);
+  }
+  assert.deepEqual(errors,[]);
+  await page.close();
+  console.log(mode, width, theme, 'passed');
+}
+
+(async()=>{
+  const browser=await chromium.launch({channel:'chrome',headless:true});
+  try{
+    for(const mode of ['host','browser','absent']){
+      await Promise.all(layouts.map(view=>verify(browser,view,mode)));
+    }
+  }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

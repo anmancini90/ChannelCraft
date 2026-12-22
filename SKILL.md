@@ -5,7 +5,9 @@ description: Set up an independent YouTube channel workspace or run a ChannelCra
 
 # ChannelCraft
 
-Start with the creator's request. If they want advice, give advice. If they want a workspace, use the [setup interview](setup/questionnaire.md) and [tool choices](setup/tools.md). If a channel already has a system, preserve it and work in a separate workspace only upon request.
+For installation, first-time onboarding, a new channel, or a submitted **ChannelCraft setup** message, open [START.md](START.md). Use the interactive card in a supported chat. A submitted brief goes directly to step 3. Stay in this chat as HQ. Keep the interview and tool catalog out of the first screen.
+
+For advice, answer only the question. If a channel already has a system, preserve it. For an installed workspace, keep its `channels` directory as the explicit root for every command. The source repository is never a home for private work.
 
 For an episode, open [the route map](CONTEXT.md), then the relevant stage and that episode's working sheet. Keep the entire kit together. If another agent cannot load skills, give it this file and the same folder. Never assume access to other conversations.
 
