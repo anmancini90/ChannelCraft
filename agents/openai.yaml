@@ -1,0 +1,4 @@
+interface:
+  display_name: "ChannelCraft"
+  short_description: "Plan, review and learn from each YouTube episode"
+  default_prompt: "Use $channelcraft to help me set up a YouTube channel and plan a first private pilot. Recommend the simplest tools for my constraints."

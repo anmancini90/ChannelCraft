@@ -1,0 +1,9 @@
+channel,video,format,published_at,observed_at,views
+example,desk-test,long,2025-08-20T10:00Z,2025-08-27T12:00Z,8400
+example,quick-tour,long,2025-08-13T10:00Z,2025-08-20T11:00Z,900
+example,small-space,long,2025-08-06T10:00Z,2025-08-13T13:00Z,1000
+example,one-window,long,2025-07-30T10:00Z,2025-08-06T12:00Z,1200
+example,one-chair,long,2025-07-23T10:00Z,2025-07-30T11:00Z,1900
+example,lamp-test,long,2025-07-16T10:00Z,2025-07-23T16:00Z,2300
+example,fast-cut,short,2025-08-20T10:00Z,2025-08-27T11:00Z,500000
+other,other-desk,long,2025-08-20T10:00Z,2025-08-27T11:00Z,800000

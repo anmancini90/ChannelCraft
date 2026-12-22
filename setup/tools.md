@@ -1,0 +1,25 @@
+# Choosing tools without buying a stack
+
+Start with what the person already has. Offer the **simplest path** first to a beginner. Offer the upgrade only if it solves the named problem. Ask before installing, opening an account, uploading work or using credits. Service availability, pricing and permissions can change. Confirm the current terms first.
+
+| Need | Simplest path with no new purchase | When to recommend something else |
+| --- | --- | --- |
+| Agent and setup | Use the existing assistant and [one note](../templates/manual.md). The optional [browser planner](start.html) works as a local file. | Use a file-capable agent such as Codex or Claude Code for repeated local work. Check the user's access and plan. |
+| Find a topic | YouTube search, audience questions and observed views. Use [the median test](../docs/research.md) by hand. | Eden for quicker outlier discovery when already subscribed. Verify the actual examples. Never run a credit-consuming query without permission. |
+| Verify a story | Original documents, first-hand recordings and a second check. Track what evidence cannot show. | Specialized archives or expert review for hard-to-verify claims. Check terms before reuse. |
+| Plan work | A note or [the included local board](../docs/desk.md). Open it only when working. | [Plane Cloud](https://plane.so/pricing) for shared tickets without a self-hosted server. Check plan limits and access. Self-host only when someone wants to maintain it. |
+| Remember decisions | Plain Markdown or the creator's existing notes app. Keep one file per episode. | [Obsidian](https://obsidian.md/download) for backlinks, search and a visual canvas. Local use only needs the app while working. Cross-device sync is a separate choice. |
+| Compare thumbnails | Put two pictures beside the same videos at phone size. Try light and dark surroundings. | [FeedLab](https://antmancini.com/lab/feed-lab) for a fuller comparison when sharing the assets is appropriate. Never infer CTR from a mock feed. |
+| Make covers and art | A still from the real shoot, simple shapes, system fonts and the built-in photo editor. | [Krita](https://krita.org/) for illustration or [Photopea](https://www.photopea.com/) for browser editing after checking privacy. Clear image and font rights. |
+| Write and time | Speak the lines aloud with a stopwatch. Keep a prompt card per beat. | A teleprompter or script editor if the presenter needs it. Preserve the actual performance. |
+| Record a person | Phone, window light, stable support, quiet room and a test clip. | For interviews, use separate tracks when possible. Confirm consent and check all names and quoted statements. |
+| Record the screen | Built-in screen recorder, demo account, notifications off. | [OBS Studio](https://obsproject.com/) for multiple inputs, picture-in-picture or live capture. |
+| Narrate | Record the creator's own voice with the phone and listen back on a small speaker. | An approved speaker or a permitted synthetic voice when it suits the format. Check consent, costs and disclosure before generating. |
+| Motion and editing | Existing phone editor, direct cuts, practical demonstrations and readable diagrams. | [Shotcut](https://www.shotcut.org/) for multi-track work, [Blender](https://www.blender.org/) for shots that genuinely need depth. Optional specialist tools are replaceable. |
+| Sound design | Record room tone and material sounds. Use intentional quiet. | [YouTube Audio Library](https://support.google.com/youtube/answer/3376882?hl=en) or [Mixkit](https://mixkit.co/free-sound-effects/) for missing cues. Check each track's license and credits. [Audacity](https://www.audacityteam.org/) for cleanup. |
+| Captions and QA | Review a text transcript against playback and check the phone crop, then listen without looking. | [FFmpeg and ffprobe](https://ffmpeg.org/download.html) for [technical checks](../docs/desk.md). These cannot approve a story or mix. |
+| Private review | Watch the local file together or transfer it directly between devices the owner controls. | A restricted folder on an existing drive service only with explicit permission. Check membership and playback. Keep public links off. |
+| Metadata and handoff | Use the viewer's own terms, draft the description and credits, and let the owner publish manually in [YouTube Studio](https://studio.youtube.com/). | Use existing search reports if accessible. Avoid a paid keyword dependency or misleading labels. |
+| Results and reminders | Screenshots or manual counts from Studio at comparable ages. Use the existing calendar or check when returning. | A spreadsheet as the catalog grows. An authorized hosted service is a separate project for unattended work. |
+
+**If they decline everything**, paste the filled worksheet into chat. No Python, hosted account, paid service or new plugin is required to plan a pilot. Recording, editing and distribution still need the creator's own tools and participation. ChannelCraft includes no paid access or bundled third-party applications.
