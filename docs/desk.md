@@ -1,5 +1,7 @@
 # Run the private desk
 
+For requested dedicated chats, use [the native chat procedure](chats.md) when confirming a channel and starting a selected video. Use [the role guide](roles.md) to resume. Plain desk commands work independently.
+
 Use Python 3.10+ from the kit directory. Substitute `python3` if needed. There are no required packages. Run `python scripts/channelcraft.py --root "CHANNELS_PATH" doctor` with your workspace’s absolute channels path to see which optional binaries are on PATH. The [note route](../templates/manual.md) works without Python.
 
 The `artcraft` results separate the desktop app from its command-line tool for PhotoCraft, EffectCraft and FilmCraft. The check looks on PATH, in per-user ArtCraft folders on Windows and in common Applications folders for macOS apps. A false result means the tool was not found in those locations. Custom installs may still work. Nothing is launched, installed or licensed by this check. Confirm the chosen app opens and exports a small test before relying on it. See [which tools to recommend](../setup/tools.md#animation-and-editing).

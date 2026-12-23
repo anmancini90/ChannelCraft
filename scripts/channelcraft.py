@@ -103,6 +103,9 @@ def inspect(folder, record):
     """Detect intervening edits and changed evidence. No inference about authorization."""
     token = hashlib.sha256()
     token.update(child(folder.parent.parent, "profile.json").read_bytes())
+    shared = child(folder.parent.parent, "shared.md")
+    if shared.exists():
+        token.update(b"shared:" + hashlib.sha256(shared.read_bytes()).digest())
     token.update(child(folder, "episode.json").read_bytes())
     changes = []
     for stage in STAGES:
@@ -275,6 +278,10 @@ def run(args):
 
 
 def cli():
+    if __package__:
+        from . import chats
+    else:
+        import chats
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=DEFAULT_ROOT, help="Private work folder outside this kit.")
     commands = ap.add_subparsers(dest="cmd", required=True)
@@ -293,6 +300,7 @@ def cli():
             command.add_argument("--audience", required=True, type=content)
             command.add_argument("--promise", required=True, type=content)
         if name == "start":
+            chats.request_options(command)
             command.add_argument("--idea", required=True, type=content)
             command.add_argument("--title", type=content)
         if name in ("note", "advance", "revise"):
@@ -304,7 +312,12 @@ def cli():
         if name == "revise":
             command.add_argument("--stage", choices=STAGES, required=True)
     try:
-        result = run(ap.parse_args())
+        args = ap.parse_args()
+        if args.cmd == "start" and (args.chat_project or args.chat_projectless):
+            chats.require_hq(args.root.expanduser().absolute(), args.channel)
+        result = run(args)
+        if args.cmd == "start":
+            chats.route(args, result, "production/" + args.episode)
     except (KeyError, OSError, TypeError, ValueError) as exc:
         ap.exit(1, f"Check the workspace before retrying. {exc}\n")
     print(json.dumps(result, indent=2, ensure_ascii=True))

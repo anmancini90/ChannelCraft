@@ -1,6 +1,6 @@
 # ChannelCraft · First run for the agent
 
-Keep setup and decisions in this chat. When testing as a new user, ignore prior creator history, brands, accounts and preferences. Use a separate workspace and the blank start screen. Never look up another channel’s private records.
+Keep setup and channel decisions in this chat. For dedicated chats follow [the sidebar procedure](docs/chats.md) during both channel setup and video selection. When testing as a new user, ignore prior creator history, brands, accounts and preferences. Use a separate workspace and the blank start screen. Never look up another channel’s private records.
 
 **Already have a confirmed message?** With the kit installed, route **ChannelCraft discovery** and **ChannelCraft choice** directly to [Phase 0](docs/phase0.md). A **ChannelCraft setup** with a real topic goes to step 3. Never create a profile from a discovery request or a placeholder idea. Do not repeat an answered interview.
 
@@ -21,6 +21,8 @@ Without Python or local files, continue in chat. Say which part was not installe
 
 ## 2 · Show the first question in this conversation
 
+When the creator asks for dedicated chats, add `--dedicated` to both `present.py` calls for setup and the shortlist. Leave `discover.py compare` unchanged. Honor the latest submitted choice. No chats open at this step.
+
 For a new setup or a fresh-user test, show **only the interactive card** as the main first response whenever supported. “I have no idea” is a valid starting point. Never create a sample channel or begin research before the interview is submitted, unless the creator explicitly asks to skip it.
 
 - In Codex, use the installed **Visualize** skill when available. Read and follow its current instructions. Inspect `setup/onboarding.html`, the supplied, self-contained fragment. Copy it unmodified into **this chat's** designated writable visualization directory, or the allowed work output location per that skill. Use `python -B scripts/present.py --inline "CHAT_OUTPUT_DIR"`, which prints the absolute `fragment` path. If Python is absent, copy the fragment to a fresh file in that location. Return it with the host's inline visualization reference in the final answer and end the turn. Do not embed the offline page or expose a local path as a substitute for the interaction.
@@ -30,6 +32,8 @@ For a new setup or a fresh-user test, show **only the interactive card** as the 
 - All buttons request a follow-up in this chat. Confirmations vary by host. Only a submitted message counts. The offline version offers a copy action. If inline cards are unavailable, start with “Would you like to find a niche, explore an idea or review an existing channel?” Skip answered questions and ask only one at a time. Let “Surprise me” bypass the rest with open preferences and free tools. Confirm the relevant action once unless already explicitly requested. A blank topic needs no placeholder.
 
 ## 3 · Continue when the creator submits
+
+For a confirmed **dedicated** setup, [identify the local chat target](docs/chats.md) before running onboarding. Pass `--chat-project ID` or `--chat-projectless` and the requested Operations speed flag if applicable. Execute the returned Operations request in Codex immediately and verify it. The same rule applies to Phase 0 choices. If the creator wants one chat, omit these flags.
 
 For **ChannelCraft setup** only, read the confirmed message including its final JSON line. Only these four fields describe the card answers. For a **ChannelCraft choice**, use the [choice command](docs/phase0.md) and continue to step 4.
 
@@ -44,6 +48,8 @@ Using the installed kit, send the UTF-8 JSON object as stdin to `python -B scrip
 If the same channel is missing only a generated view (`board.html` or `index.md`), preserve any manual edits to either view, then run `python -B scripts/channelcraft.py --root "CHANNELS_PATH" board CHANNEL` using the reported channel slug. Retry the same submission. If a source note or profile is missing, stop and recover the existing work first.
 
 ## 4 · Make the next reply worth reading
+
+In dedicated mode include the verified Operations link with the pitches. **At pilot selection** use [the Production handoff](docs/chats.md#two-automatic-handoffs) as part of `start` below, execute the returned native request once and link the creator directly to the verified conversation. Keep all revisions there.
 
 Use the [research method](docs/research.md). In parallel, check audience questions, public examples and what the creator can actually film. Use only generic public topics, never private details or the full submitted idea as a query. Keep offline if requested. No paid research. Check relevance, freshness, originality and uncertainty. If public evidence is unavailable, label hypotheses. Never invent metrics, availability or research.
 

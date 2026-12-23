@@ -165,7 +165,8 @@ def _profile(profile: dict) -> tuple[str, str, str, str]:
 def _hq(channel: Path, profile: dict) -> list[tuple[str, str]]:
     if not isinstance(profile.get("setup"), dict):
         return []
-    return [(label, file) for label, file in (("Channel HQ", "HQ.md"), ("Pilot ideas", "pitches.md"))
+    return [(label, file) for label, file in (("Channel HQ", "HQ.md"), ("Pilot ideas", "pitches.md"),
+                                              ("Shared decisions", "shared.md"), ("Operations", "operations.md"))
             if _ordinary(channel / file)]
 
 

@@ -7,12 +7,26 @@
 Open a fresh Codex chat in an empty local folder outside Git with access to this private repo. To try it with no topic, paste once.
 
 ```text
-Install ChannelCraft from https://github.com/anmancini90/ChannelCraft in a new private workspace. I’m a brand-new creator with no idea what niche to pursue. Follow START.md and use Visualize to show the interactive Phase 0 onboarding here. Use free public research only. Ignore my existing channels and past chats. Let me choose a niche before creating a channel profile or pitching videos.
+Install ChannelCraft from https://github.com/anmancini90/ChannelCraft in a fresh private workspace. Follow START.md. Treat me as a new creator with no niche. Ignore my other channels and chats. Show the interactive Phase 0 setup here with Visualize. Use free public research only.
+
+Preselect dedicated Codex chats. Once I choose a niche, rename this chat as HQ, create one Operations chat with High reasoning and Standard speed, and pitch me three videos here. When I pick a video, create its own Production chat with Max reasoning. Open it with a proposed first shot and one question. Verify the chats, link them here and reuse them if I repeat a choice.
+
+Keep autopilot off. No paid tools, account connections, uploads, scheduling or publishing.
 ```
 
 <img src="docs/planner.png" width="590" alt="Three choices to find a niche, try an idea or explore an existing channel">
 
 Choose **Help me find a niche** → **Surprise me**. Pick how you want to appear and what fits your week. Select **Find niches** and confirm if prompted. Compare 3–5 directions in this chat. Only your choice starts a local channel profile and three video pitches. Nothing gets published.
+
+### Where to talk to your agent
+
+| When | Chat | What happens |
+| --- | --- | --- |
+| You choose a direction | **HQ** · this chat | Compare three pitches and make channel decisions. |
+| The channel is ready | **Operations** · one per channel | Check progress or blockers on demand. You can leave it alone. |
+| You choose a video | **Production** · one per video | Give feedback here through the final review. |
+
+Leave **Use dedicated Codex chats** checked for the walkthrough. Your agent opens the chats in supported Codex sessions. Other clients get a short handoff to paste. Uncheck it for a single chat. [How it works](docs/chats.md) · [Shared decisions](docs/roles.md)
 
 <details>
 <summary>How does the research work?</summary>

@@ -5,6 +5,8 @@ description: Help a creator find a YouTube niche from scratch, compare direction
 
 # ChannelCraft
 
+If already assigned to a chat, follow [the role guide](docs/roles.md) and refresh its saved brief first. For a creator requesting dedicated chats, use [native chat setup](docs/chats.md). After channel confirmation adopt HQ and open Operations. At each confirmed video selection open or reuse its Production chat. Always honor a later opt-out. No chat creation during discovery.
+
 For installation, first-time onboarding, a new channel, or a submitted **ChannelCraft setup**, open [START.md](START.md). Show the interactive start screen in a supported chat. Stay in this conversation as HQ.
 
 For **ChannelCraft discovery**, **ChannelCraft choice**, an undecided creator or someone exploring new directions, use [Phase 0](docs/phase0.md). No topic is required. Research first. Present evidence and stop for a decision. Never turn “Surprise me” into a channel name or an approved niche.

@@ -37,6 +37,8 @@ Supply a JSON object with `as_of` (actual observation date, YYYY-MM-DD), `option
 
 ## 3 · Present the actual results
 
+If the creator requested dedicated chats, append `--dedicated` to the `present.py` command below. Leave `discover.py compare` unchanged. Carry that preference through discovery without opening any chats. The creator can change it on this card.
+
 Use the current chat’s Visualize instructions and its existing output directory. Pass the printed ID and revision. Return the resulting fragment using the same inline mechanism as the first card. Offer the public links in the reply if the host cannot open them from the card.
 
 ```sh
@@ -48,6 +50,8 @@ If available, include original reference thumbnails in this private comparison. 
 For a private local page use `--browser "PRIVATE_OUTPUT_DIR"` in place of `--inline`. Without a renderer give the same lettered options in chat. Stop for a choice. “Show more” or changed constraints mean a new comparison, never activation.
 
 ## 4 · Continue after a choice
+
+Read the submitted message around the JSON. For a confirmed dedicated-chat choice, use [the sidebar procedure](chats.md) now. Append the verified target and any explicitly requested Operations speed flag to onboarding below. Execute the Operations request and verify the link before returning the pitches. An explicit single-chat choice overrides any earlier preference.
 
 On a confirmed **ChannelCraft choice** use its final JSON line. For a direct conversational pick build the same record from the exact comparison shown. If several comparisons could match, clarify. Do not silently upgrade a stale choice to a different revision.
 

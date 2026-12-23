@@ -45,6 +45,9 @@
     #cc-shortlist .cc-source a{display:block;color:var(--cta);text-decoration:underline;text-underline-offset:3px;font-weight:600}
     #cc-shortlist .cc-source p{margin-top:4px;font-variant-numeric:tabular-nums}
     #cc-shortlist .cc-actions{margin-top:15px;gap:12px}
+    #cc-shortlist .cc-chats{display:flex;gap:10px;min-height:44px;margin-top:15px;font-size:14px;cursor:pointer}
+    #cc-shortlist .cc-chats input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--cta);cursor:inherit}
+    #cc-shortlist .cc-chats small{display:block;margin-top:3px;font-size:13px;color:var(--hint)}
     #cc-shortlist .cc-actions p{flex:1 1 190px;font-size:13px;color:var(--hint)}
     #cc-shortlist .cc-action{background:var(--cta);color:var(--on);padding:12px 20px;border-radius:30px}
     #cc-shortlist .cc-action:hover{filter:brightness(1.1)}
@@ -85,6 +88,10 @@
         <div id="cc-evidence"></div>
       </details>
     </section>
+    <label class="cc-chats cursor-interaction">
+      <input id="cc-dedicated" type="checkbox" autocomplete="off" aria-labelledby="cc-chat-label" aria-describedby="cc-chat-plan">
+      <span><strong id="cc-chat-label">Use dedicated Codex chats</strong><small id="cc-chat-plan"></small></span>
+    </label>
     <div class="cc-actions">
       <p id="cc-plan"></p>
       <button class="cc-action cursor-interaction" id="cc-choose" type="button"></button>
@@ -107,13 +114,16 @@
   const {id,revision,options,recommendation}=report;
   const offline=document.documentElement.hasAttribute('data-channelcraft-local');
   const action=one('#cc-choose'), status=one('#cc-status'), promptBox=one('#cc-prompt');
+  const chats=one('#cc-dedicated'), initialChats=root.dataset.ccChats==='dedicated';
+  chats.checked=initialChats;
   const existing=report.request.route==='existing';
   const labels={short:'Short',long:'Long video'};
   const number=value=>value.toLocaleString('en-US');
   const date=value=>new Date(value+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
   const find=key=>options.find(o=>o.key===key);
   const measured=r=>Number.isFinite(r.multiple)&&r.views>0&&r.method;
-  let pick=recommendation,submitted='',busy=false,manual=false;
+  let pick=recommendation,submitted='',submittedDedicated=false,busy=false,manual=false;
+  const sent=()=>submitted===pick&&submittedDedicated===chats.checked;
   const canSend=()=>!offline&&!manual&&typeof window.openai?.sendFollowUpMessage==='function';
   function add(parent,tag,text,css){
     const el=document.createElement(tag);
@@ -125,7 +135,8 @@
   function persist(){
     if(offline||typeof window.openai?.setWidgetState!=='function')return;
     try{
-      Promise.resolve(window.openai.setWidgetState({modelContent:null,privateContent:{id,revision,pick,submitted}})).catch(()=>{});
+      const snapshot={id,revision,pick,submitted,dedicated:chats.checked,submittedDedicated};
+      Promise.resolve(window.openai.setWidgetState({modelContent:null,privateContent:snapshot})).catch(()=>{});
     }catch{}
   }
   function source(row,parent){
@@ -173,10 +184,9 @@
     return b;
   });
   function controls(){
-    const sent=submitted===pick;
-    root.querySelectorAll('button').forEach(b=>b.disabled=busy);
-    action.disabled=busy||sent;
-    action.textContent=busy?'Please wait…':sent?'Check your chat':canSend()?'Choose '+pick+' →':'Copy '+pick+' for chat';
+    root.querySelectorAll('button,input').forEach(b=>b.disabled=busy);
+    action.disabled=busy||sent();
+    action.textContent=busy?'Please wait…':sent()?'Check your chat':canSend()?'Choose '+pick+' →':'Copy '+pick+' for chat';
     one('#cc-plan').textContent=canSend()?'Next in this chat · Private setup and three video ideas. No production or spending.':'Paste your choice into chat for private setup and three video ideas. Nothing is sent automatically.';
   }
   function render(){
@@ -200,18 +210,30 @@
     }
     for(const row of o.evidence)source(row,evidence);
     one('.cc-handoff').open=false;
+    updatePrompt();
+  }
+  function updatePrompt(){
+    one('#cc-chat-plan').textContent=chats.checked?
+      'Keep HQ here. Open Operations after setup and a new Production chat for each video I pick. Autopilot stays off.':
+      'Keep everything in this chat. Autopilot stays off.';
+    const intent=chats.checked?
+      'I want dedicated Codex chats. Keep this chat as HQ, create an Operations chat after channel setup, and open a fresh Production chat for each video I select later.':
+      'Keep everything in this one chat, even if I previously asked for separate chats.';
     promptBox.textContent=['ChannelCraft choice · Option '+pick,
       'Set up my private channel workspace and suggest three video ideas in this chat. No spending, production, uploads or publishing.',
+      intent+' Keep autopilot off.',
       JSON.stringify({schema:1,route:'choose',id,revision,pick})].join(String.fromCharCode(10));
-    status.textContent=submitted===pick?'If no request appeared, copy the message below.':'';
+    status.textContent=sent()?'If no request appeared, copy the message below.':'';
     controls();
   }
+  chats.onchange=()=>{if(!busy){updatePrompt();persist()}};
   function restore(state){
     const s=state?.privateContent;
     if(busy||s?.id!==id||s.revision!==revision||!find(s.pick))return;
-    const sent=find(s.submitted)?s.submitted:'';
-    if(s.pick===pick&&sent===submitted)return;
-    pick=s.pick;submitted=sent;render();
+    if([s.dedicated,s.submittedDedicated].some(v=>v!==undefined&&typeof v!=='boolean'))return;
+    const saved=find(s.submitted)?s.submitted:'',dedicated=s.dedicated??initialChats,previous=s.submittedDedicated??false;
+    if(s.pick===pick&&saved===submitted&&dedicated===chats.checked&&previous===submittedDedicated)return;
+    pick=s.pick;submitted=saved;chats.checked=dedicated;submittedDedicated=previous;render();
   }
   async function copy(){
     if(busy)return;
@@ -234,14 +256,15 @@
     busy=true;controls();status.textContent='Confirm in this chat if asked.';
     const cancel='Canceled. Choose again whenever you’re ready.';
     try{
-      const result=await window.openai.sendFollowUpMessage({prompt:promptBox.textContent,title:'Choose '+pick+' for private setup and three video ideas?'});
+      const title=chats.checked?'Choose '+pick+' for private setup with dedicated Codex chats?':'Choose '+pick+' for private setup and three video ideas?';
+      const result=await window.openai.sendFollowUpMessage({prompt:promptBox.textContent,title});
       const flag=String(result?.status??result??'').toLowerCase();
       if(result===false||result?.cancelled||result?.canceled||result?.confirmed===false||result?.sent===false||['cancelled','canceled','declined','rejected','dismissed'].includes(flag)){
         status.textContent=cancel;
       }else if(result?.error||result?.success===false||['error','failed','unsupported'].includes(flag)){
         throw Error('Chat unavailable');
       }else{
-        submitted=pick;
+        submitted=pick;submittedDedicated=chats.checked;
         status.textContent='Check this chat for your choice. If nothing appeared, copy the message below.';
         persist();
       }

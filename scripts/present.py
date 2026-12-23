@@ -95,7 +95,7 @@ def shortlist(workspace, identifier, revision, thumbnails=False):
     return render()
 
 
-def inline(directory, raw=None, *, standalone=False):
+def inline(directory, raw=None, *, standalone=False, dedicated=False):
     target = Path(os.path.abspath(directory.expanduser()))
     if not target.is_dir() or target.drive.startswith("\\\\"):
         raise ValueError("Supply the current chat's existing local visualization or output directory.")
@@ -107,6 +107,8 @@ def inline(directory, raw=None, *, standalone=False):
         raise ValueError("Choose a chat output directory outside the source kit.")
     if raw is None:
         raw = source()
+    if dedicated:
+        raw = raw.replace("<div ", '<div data-cc-chats="dedicated" ', 1)
     if len(raw.encode()) >= 1_000_000:
         raise ValueError("Reduce the comparison before rendering.")
     if standalone:
@@ -131,6 +133,8 @@ def main():
     parser.add_argument("--id", help="Discovery ID.")
     parser.add_argument("--revision", help="Latest comparison revision.")
     parser.add_argument("--thumbnails", action="store_true", help="Embed approved local JPEG previews.")
+    parser.add_argument("--dedicated", action="store_true",
+                        help="Preselect dedicated chats only at the creator's request.")
     commands.add_argument("--check", action="store_true", help="Check that the offline planner is current.")
     commands.add_argument("--build-browser", action="store_true", help="For maintainers. Regenerate setup/start.html.")
     args = parser.parse_args()
@@ -139,11 +143,11 @@ def main():
             if not ((args.inline or args.browser) and args.workspace and args.id and args.revision):
                 raise ValueError("A comparison requires --workspace, --id, --revision and --inline or --browser.")
             raw = shortlist(args.workspace, args.id, args.revision, args.thumbnails)
-            path = inline(args.inline or args.browser, raw, standalone=bool(args.browser))
+            path = inline(args.inline or args.browser, raw, standalone=bool(args.browser), dedicated=args.dedicated)
             print(json.dumps({"mode": "browser", "path": path} if args.browser else
                              {"fragment": path, "mode": "inline"}))
         elif args.inline:
-            print(json.dumps({"fragment": inline(args.inline), "mode": "inline"}))
+            print(json.dumps({"fragment": inline(args.inline, dedicated=args.dedicated), "mode": "inline"}))
         else:
             html = browser()
             if args.build_browser:

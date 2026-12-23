@@ -23,6 +23,7 @@ LIMIT = 16_384
 FIELDS = {"schema", "idea", "style", "format", "name", "channel", "audience", "promise"}
 DEFAULTS = {"style": "faceless", "format": "short"}
 FILES = {"profile": "profile.json", "hq": "HQ.md", "pitches": "pitches.md",
+         "shared": "shared.md", "operations": "operations.md",
          "board": "board.html", "notes": "index.md"}
 
 
@@ -121,6 +122,7 @@ def hq(profile):
     lines = [f"# {quote(profile['name'])} · Private HQ", "",
              "[Pilot pitches](pitches.md) · [Offline board](board.html) · "
              "[Episode index](index.md) · [Channel profile](profile.json)", "",
+             "[Shared decisions](shared.md) · [Operations](operations.md)", "",
              "## Starting point", "",
              f"**Idea**  {quote(setup['idea'])}", "",
              "**Audience**  " + quote(setup.get("audience", "Identify the first viewer in research.")), "",
@@ -265,6 +267,9 @@ def activate(root, setup, check=False):
             desk.save(draft / FILES["profile"], profile)
             desk.save(draft / FILES["hq"], hq(profile))
             desk.save(draft / FILES["pitches"], pitches())
+            for key in ("shared", "operations"):
+                template = desk.KIT / "templates" / "channel" / FILES[key]
+                desk.save(draft / FILES[key], template.read_text(encoding="utf-8"))
             desk.snapshots(draft)
             if ordinary(folder):
                 raise ValueError("Channel folder already in use.")
@@ -275,13 +280,19 @@ def activate(root, setup, check=False):
 
 
 def main():
+    if __package__:
+        from . import chats
+    else:
+        import chats
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path, help="Private workspace outside source repositories.")
     parser.add_argument("--input", required=True, help="UTF-8 setup JSON file, or - for stdin.")
     parser.add_argument("--check", action="store_true", help="Validate and preview paths without writing.")
+    chats.request_options(parser, setup=True)
     args = parser.parse_args()
     try:
         result = activate(args.root, read_setup(args.input), args.check)
+        chats.route(args, result, "operations")
     except (argparse.ArgumentTypeError, OSError, ValueError, RuntimeError) as exc:
         parser.exit(1, json.dumps({"status": "error", "error": str(exc)}) + "\n")
     print(json.dumps(result, indent=2, ensure_ascii=True))

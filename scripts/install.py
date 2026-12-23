@@ -27,6 +27,8 @@ FILES = (
     "scripts/__init__.py", "scripts/board.py", "scripts/channelcraft.py",
     "scripts/compare.py", "scripts/connections.py", "scripts/install.py", "scripts/discover.py",
     "scripts/media_check.py", "scripts/onboard.py", "scripts/present.py",
+    "scripts/chats.py", "scripts/chat_brief.py", "scripts/thread_registry.py",
+    "docs/chats.md", "docs/roles.md", "templates/channel/shared.md", "templates/channel/operations.md",
     "docs/desk.md", "docs/integrations.md", "docs/listening.md", "docs/research.md",
     "docs/discovery.md", "docs/phase0.md", "setup/shortlist.html",
     "docs/scope.md", "docs/board.png", "docs/planner.png", "docs/shortlist.png",
@@ -39,6 +41,9 @@ ROUTING = f"""# Private ChannelCraft workspace
 
 For channel work, read [ChannelCraft]({SKILL}/SKILL.md) and follow its
 [route map]({SKILL}/CONTEXT.md). Opening the folder starts no work.
+For an assigned role, start with [the role guide]({SKILL}/docs/roles.md) and refresh the saved brief.
+For dedicated chats follow [sidebar setup]({SKILL}/docs/chats.md) at onboarding and pilot selection.
+Only HQ executes a user-requested chat handoff. Keep automation off and publishing manual.
 For a new channel, use [the starter]({SKILL}/START.md) or open [the planner](START.html).
 For “ChannelCraft discovery” or “ChannelCraft choice”, follow [Phase 0]({SKILL}/docs/phase0.md).
 Keep comparisons in this project's discovery/ folder. Wait for a choice before creating a channel.

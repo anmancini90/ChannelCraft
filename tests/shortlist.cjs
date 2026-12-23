@@ -57,9 +57,19 @@ async function verify(browser,width,mode){
   await page.route(/^https?:/,route=>{errors.push('Unexpected request');return route.abort()});
   await page.evaluate(simulate,mode);
   const start='<!doctype html><html'+(mode==='local'?' data-channelcraft-local':'')+'><meta name="color-scheme" content="light dark"><style>body{margin:0}</style>';
-  const html=start+fragment(mode==='local',await page.evaluate(()=>document.createElement('canvas').toDataURL('image/jpeg')));
+  const initial=width===736&&mode!=='absent',dedicated=width===320;
+  const card=fragment(mode==='local',await page.evaluate(()=>document.createElement('canvas').toDataURL('image/jpeg')));
+  const html=start+(initial?card.replace('id="cc-shortlist"','id="cc-shortlist" data-cc-chats="dedicated"'):card);
   await page.setContent(html);
   const get=s=>page.locator('#cc-'+s);
+  const chats=get('dedicated');
+  const checkIntent=async on=>{
+    assert.equal(await chats.isChecked(),on);
+    const prompt=await get('prompt').textContent();
+    assert.match(prompt,/Keep autopilot off\./);
+    assert.match(prompt,on?/dedicated Codex chats.*this chat as HQ.*Operations chat after channel setup.*fresh Production chat for each video I select later/:
+      /one chat, even if I previously asked for separate chats/);
+  };
   const select=key=>page.locator('[data-pick="'+key+'"]').click();
   const within=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const shot=async suffix=>{
@@ -68,9 +78,15 @@ async function verify(browser,width,mode){
     });
   };
   assert.equal(await get('name').textContent(),b.name);
+  await checkIntent(initial);
   assert.match(await get('heading').innerText(),mode==='local'?/angle/:/niche/);
   assert.equal(await page.evaluate(()=>window.states.length+window.requests.length),0);
   await within();await shot('');
+  await chats.setChecked(!initial);
+  await checkIntent(!initial);
+  await chats.setChecked(dedicated);
+  await checkIntent(dedicated);
+  await within();await shot('-choice');
   await get('count').click();
   assert.match(await get('evidence').innerText(),/3,600 views/);
   assert.match(await get('evidence').innerText(),/1 Mar 2025/);
@@ -86,6 +102,7 @@ async function verify(browser,width,mode){
   assert.equal(await get('evidence').locator('a,img').count(),0);
   assert.match(await get('evidence').innerText(),/<img src=x>/);
   assert.equal(await page.evaluate(()=>window.requests.length),0);
+  await checkIntent(dedicated);
   const message=await get('prompt').textContent();
   assert.match(message,/^ChannelCraft choice · /);
   assert.deepEqual(JSON.parse(message.trim().split('\n').at(-1)),{schema:1,route:'choose',id,revision,pick:'A'});
@@ -98,16 +115,31 @@ async function verify(browser,width,mode){
     await page.evaluate(()=>{window.reply='wait'});
     await choose.click();
     assert(await choose.isDisabled());
+    assert(await chats.isDisabled());
     await choose.evaluate(el=>el.click());
     assert(await page.locator('[data-pick="C"]').isDisabled());
     await page.evaluate(()=>window.finish({status:'sent'}));
     assert(await choose.isDisabled());
     assert.equal(await page.evaluate(()=>window.requests.length),2);
     assert.equal(await page.evaluate(()=>window.requests.at(-1).prompt),message);
+    assert.equal(await page.evaluate(()=>window.requests.at(-1).title.includes('dedicated Codex chats')),dedicated);
     const state=await page.evaluate(()=>window.states.at(-1));
     assert.equal(state.modelContent,null);
+    assert.equal(state.privateContent.dedicated,dedicated);
     await page.evaluate(s=>{window.openai.widgetState=s},state);
     await page.setContent(html);
+    assert(await choose.isDisabled());
+    await checkIntent(dedicated);
+    assert.equal(await get('prompt').textContent(),message);
+    await page.evaluate(s=>{
+      s.privateContent.dedicated='true';
+      s.privateContent.submitted='';
+      window.dispatchEvent(new CustomEvent('openai:set_globals',{detail:{globals:{widgetState:s}}}));
+    },state);
+    assert(await choose.isDisabled());
+    await chats.setChecked(!dedicated);
+    assert(await choose.isEnabled());
+    await chats.setChecked(dedicated);
     assert(await choose.isDisabled());
     assert.equal(await get('name').innerText(),a.name);
     await select('B');
@@ -119,6 +151,9 @@ async function verify(browser,width,mode){
     assert.equal(await get('name').innerText(),b.name);
     await choose.click();
     assert.match(await choose.innerText(),/Copy/);
+    assert.equal(await page.evaluate(()=>window.requests.length),3);
+    await choose.click();
+    assert.equal(await page.evaluate(()=>window.copied),await get('prompt').textContent());
     assert.equal(await page.evaluate(()=>window.requests.length),3);
   }else{
     assert.match(await choose.innerText(),/Copy/);

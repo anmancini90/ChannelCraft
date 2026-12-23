@@ -2,6 +2,8 @@
 
 | Request | Read next | Save in the private workspace |
 | --- | --- | --- |
+| Enter or resume a role | [Role guide](docs/roles.md) | Shared decisions and the current role brief |
+| Open requested chats or resume an interrupted setup | [Native chat procedure](docs/chats.md) | Private channel and video IDs |
 | Install or start a channel | [First run](START.md) | An isolated kit and private planner |
 | Discover a niche, explore new directions or select one | [Phase 0](docs/phase0.md) | Brief and versioned evidence under `discovery/` |
 | Confirmed idea or chosen direction | [Set up HQ](START.md) | Channel profile, HQ and three private pitches |
